@@ -66,7 +66,7 @@ Known follow-up: shadcn's installer adds a stray `cn` package and wrong imports 
 - [x] Focus settings (intervals, daily target, review threshold, default mode)
 - [x] Stale/revoked sign-in detected on startup → clean sign-out (bug found during browser check)
 - [x] E2E: start → pause → resume → refresh → recover → mini timer → two tabs → finish → discard; Pomodoro auto-break + XP; offline pause retried once — all passing
-- [x] Real phone over the home network (`npm run dev:lan`): working; app switching confirmed by product owner. Fixed beforehand: `crypto.randomUUID` missing on plain-HTTP LAN addresses
+- [x] Real phone over the home network (`npm run dev:lan`): working; app switching, screen lock and airplane mode confirmed by product owner. Fixed beforehand: `crypto.randomUUID` missing on plain-HTTP LAN addresses
 
 ## Phase 3 — Dashboard & analytics
 

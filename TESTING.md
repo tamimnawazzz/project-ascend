@@ -53,7 +53,7 @@
 | 2026-11-30 | 2 | `npm run test:e2e` | **Pass — 25 passed, 5 skipped** (device-specific skips) |
 | 2026-11-30 | 2 | Manual browser check (375×812) | Found: stale sign-in after DB reset showed a raw error → fixed (session verified with server on startup); timer, today total and mini timer render correctly |
 
-| 2026-11-30 | 2 | Real phone over home network (`npm run dev:lan`, http://192.168.10.157:5174), reported by product owner | **Pass** — "everything is working fine"; timer kept correct time when switching apps. Individual checklist items beyond app switching were not reported separately. |
+| 2026-11-30 | 2 | Real phone over home network (`npm run dev:lan`, http://192.168.10.157:5174), reported by product owner | **Pass** — "everything is working fine"; timer kept correct time when switching apps. Follow-up report: **screen lock** and **airplane mode** (offline action applied after reconnecting) also pass. Not separately reported: browser closed and reopened, two devices at once, Pomodoro across screen sleep. |
 | 2026-11-30 | 2 | Insecure-context check at the LAN address (in-app browser) | `isSecureContext = false`, `crypto.randomUUID` missing → UUID fallback added and verified |
 
 Critical timer cases 1–13 above are covered by `supabase/tests/phase2_focus.test.sql` (DB) and `src/features/focus/domain.test.ts` (client). Device sleep and browser closure are covered by design (time derives from stored timestamps) and by the reload test, but **not yet tested on a real phone**.
