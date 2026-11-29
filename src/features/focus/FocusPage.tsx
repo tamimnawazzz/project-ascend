@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { ChevronDown, Pause, Play, SkipForward, Square, Timer, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -6,13 +6,13 @@ import { Progress } from '@/components/ui/progress'
 import { ConfirmDialog } from '@/components/ConfirmDialog'
 import { ErrorState, EmptyState } from '@/components/States'
 import { InlineSpinner } from '@/components/FullPageSpinner'
-import { msSinceLocalMidnight } from '@/lib/dates'
 import { cn } from '@/lib/utils'
 import { useGoals } from '@/features/goals/api'
 import { useProjects } from '@/features/projects/api'
 import { useCalendarContext } from '@/features/profile/api'
 import { useTasks } from '@/features/tasks/api'
-import { useDailyTotals, useFocusHistory } from './api'
+import { useFocusHistory } from './api'
+import { useTodayFocus } from './useTodayFocus'
 import { ContextPicker } from './ContextPicker'
 import { NO_CONTEXT, describeContext, type FocusContext } from './context'
 import {
@@ -31,8 +31,7 @@ export function FocusPage() {
   const { data: tasks = [] } = useTasks()
   const { data: projects = [] } = useProjects()
   const { data: goals = [] } = useGoals()
-  const { today, timezone } = useCalendarContext()
-  const daily = useDailyTotals(today, today)
+  const { timezone } = useCalendarContext()
   const history = useFocusHistory(10)
 
   const [mode, setMode] = useState<FocusMode | null>(null)
@@ -94,16 +93,7 @@ export function FocusPage() {
     !!session && !!open && (reviewRequested || view.abandoned) && reviewDismissedFor !== open.id
 
   // --- Today's total: finished segments (server, split at midnight) + live part since midnight. ---
-  const closedToday = daily.data?.[0]?.focus_seconds ?? 0
-  const liveToday = useMemo(() => {
-    if (!open || view.phase !== 'focus') return 0
-    const sinceMidnight = msSinceLocalMidnight(timezone, now)
-    const openMs = now - Date.parse(open.started_at)
-    // Pomodoro: never count past the interval end.
-    const capped = view.mode === 'pomodoro' ? Math.min(openMs, view.focusMs) : openMs
-    return Math.max(0, Math.min(capped, sinceMidnight)) / 1000
-  }, [open, view.phase, view.mode, view.focusMs, timezone, now])
-  const todaySeconds = closedToday + liveToday
+  const todaySeconds = useTodayFocus(t).seconds
   const target = t.prefs?.daily_target_minutes ?? null
 
   if (t.loading) return <InlineSpinner label="Loading timer" />

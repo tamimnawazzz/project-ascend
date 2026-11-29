@@ -68,14 +68,17 @@ Known follow-up: shadcn's installer adds a stray `cn` package and wrong imports 
 - [x] E2E: start → pause → resume → refresh → recover → mini timer → two tabs → finish → discard; Pomodoro auto-break + XP; offline pause retried once — all passing
 - [x] Real phone over the home network (`npm run dev:lan`): working; app switching, screen lock and airplane mode confirmed by product owner. Fixed beforehand: `crypto.randomUUID` missing on plain-HTTP LAN addresses
 
-## Phase 3 — Dashboard & analytics
+## Phase 3 — Dashboard & analytics _(complete, verified locally)_
 
-- [ ] SQL aggregation functions with midnight/DST splitting + pgTAP fixtures
-- [ ] Home dashboard (today's plan, focus today, quick start, streak)
-- [ ] Analytics page: all 10 views, 8 date filters, scope filters, comparison mode
-- [ ] Goal/project/task detail statistics
-- [ ] Unit tests for period/comparison date math (TS)
-- [ ] E2E: focus session appears in analytics and goal time
+- [x] Migrations `…0700_analytics.sql` + `…0701_analytics_range_check.sql`: `analytics_series` (day/week/month, zero-filled, week start from profile), `analytics_breakdown` (goal/project/task), `analytics_summary`, `analytics_records` (lifetime, best day, longest session, current/longest streak); shared `private.focus_slices` splits at local midnight; filters for goal, project, task (incl. subtasks), assigned, unassigned
+- [x] pgTAP: 42 analytics tests (193 total) — exact totals from fixtures, midnight split, discarded excluded, buckets, filters, breakdown sums, records, streaks, validation, isolation
+- [x] Period logic (`periods.ts`): 8 presets, custom range, previous-equivalent period incl. incomplete periods (first N days vs first N days; 31 Mar → all of Feb) — 13 unit tests
+- [x] Chart palette validated with the dataviz validator (light + dark); colour follows the goal, not its rank; legend for ≥ 2 series; table view on every chart; round axis ticks
+- [x] Analytics page: summary tiles with comparison, focus per day/week/month with previous-period overlay, weekly trend, monthly bars, goal donut + ranked goals, project and task breakdowns, year heatmap, lifetime & personal records; all filters and comparison mode
+- [x] Home dashboard: greeting, live focus today vs target, quick start/resume, streak, 7-day total, XP, today's plan, 7-day chart, active goals with 7-day focus
+- [x] Goal page: focus this week / month / all time against targets; project page: focus stats
+- [x] E2E: focus → analytics (total, goal/project/task, goal filter, unassigned filter, table view) → goal-specific time → home — passing on all 3 browser projects
+- [x] Fixed during the phase: reversed date range silently accepted; pages wider than the phone on Analytics (Android zoomed out); controls hidden under the sticky mobile header; Pomodoro live total over-counting after a pause; flawed overflow test replaced
 
 ## Phase 4 — RPG & habits
 

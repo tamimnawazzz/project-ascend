@@ -59,13 +59,23 @@ test.describe('signed in', () => {
     await expect(page.locator('html')).not.toHaveClass(/dark/)
   })
 
-  test('unknown routes show 404 and layout has no horizontal overflow', async ({ page }) => {
+  test('unknown routes show 404', async ({ page }) => {
     await page.goto('/nope')
     await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible()
-    await page.goto('/')
-    const overflow = await page.evaluate(
-      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-    )
-    expect(overflow).toBeLessThanOrEqual(0)
+  })
+
+  test('no screen is wider than the device', async ({ page }) => {
+    // Compare with the DEVICE width: on Android Chrome an over-wide page silently widens the
+    // layout viewport (zooming out), so scrollWidth vs clientWidth alone cannot catch it.
+    const deviceWidth = page.viewportSize()!.width
+    for (const path of ['/', '/goals', '/tasks?view=week', '/focus', '/analytics', '/settings']) {
+      await page.goto(path)
+      await expect(page.getByRole('heading', { level: 1 })).toBeAttached()
+      await page.waitForTimeout(800) // let charts lay out
+      const width = await page.evaluate(() =>
+        Math.max(window.innerWidth, document.documentElement.scrollWidth),
+      )
+      expect(width, `${path} is wider than the device`).toBeLessThanOrEqual(deviceWidth)
+    }
   })
 })

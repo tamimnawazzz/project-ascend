@@ -4,7 +4,7 @@
 
 A mobile-first productivity and progression PWA: goals → projects → tasks → focus sessions → analytics → XP.
 
-**Current status:** Phases 0–2 done and verified on the local database: accounts, goals, projects, tasks with recurrence and planning, and the focus timer (stopwatch and Pomodoro, recovery, multi-tab, XP). Phone-tested over the home network. Next: Phase 3 (dashboard and analytics).
+**Current status:** Phases 0–3 done and verified on the local database: accounts, goals, projects, tasks with recurrence and planning, the focus timer (phone-tested), and the Home dashboard and Focus Analytics. Next: Phase 4 (XP levels, ranks, Status screen, habits).
 
 ## Documents
 

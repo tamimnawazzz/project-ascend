@@ -87,7 +87,9 @@ export const appRoutes: RouteObject[] = [
               },
               {
                 path: 'analytics',
-                lazy: async () => ({ Component: (await placeholders()).AnalyticsPage }),
+                lazy: async () => ({
+                  Component: (await import('@/features/analytics/AnalyticsPage')).AnalyticsPage,
+                }),
               },
               {
                 path: 'habits',

@@ -329,7 +329,23 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "complete_milestone":
+            "analytics_breakdown":
+{ Args: { "p_assignment"?: string,"p_from": string,"p_goal_id"?: string,"p_group": string,"p_project_id"?: string,"p_task_id"?: string,"p_to": string }; Returns: {
+              "focus_seconds": number,"id": string,"sessions": number
+            }[]
+                           },
+"analytics_records":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"analytics_series":
+{ Args: { "p_assignment"?: string,"p_bucket"?: string,"p_from": string,"p_goal_id"?: string,"p_project_id"?: string,"p_task_id"?: string,"p_to": string }; Returns: {
+              "bucket_start": string,"focus_seconds": number,"sessions": number
+            }[]
+                           },
+"analytics_summary":
+{ Args: { "p_assignment"?: string,"p_from": string,"p_goal_id"?: string,"p_project_id"?: string,"p_task_id"?: string,"p_to": string }; Returns: Json
+                           },
+"complete_milestone":
 { Args: { "p_milestone_id": string }; Returns: Json
                            },
 "complete_task":

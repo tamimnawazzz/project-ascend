@@ -10,5 +10,9 @@ They are not real accounts and do not work anywhere else. A `npx supabase db res
 The password is the same `TEST_PASSWORD` used by the end-to-end tests (`e2e/helpers.ts`).
 Browser tests create their own throwaway accounts (`*@e2e.test`) on each run.
 
+The manual-test account can be given ~6 weeks of sample focus history for reviewing charts:
+`docker exec -i supabase_db_project-ascend psql -U postgres -d postgres < supabase/dev/seed_visual_check.sql`
+(local only; safe to re-run).
+
 To create another verified local account: sign up at http://localhost:5173/register on the PC and
 open the confirmation email in the local inbox at http://127.0.0.1:54324.

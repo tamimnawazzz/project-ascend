@@ -21,6 +21,7 @@ import { taskItems } from '@/features/tasks/domain'
 import { goalProgress, useDeleteGoal, useGoal, useMilestones, useSaveGoal } from './api'
 import { GoalFormDialog } from './GoalFormDialog'
 import { GoalTargets } from './GoalTargets'
+import { GoalFocusStats } from '@/features/analytics/FocusStats'
 import { MilestoneList } from './MilestoneList'
 
 function Section({
@@ -119,7 +120,7 @@ export function GoalDetailPage() {
               </span>
             )}
           </div>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <div className="mt-4 grid gap-5">
             <div>
               <p className="text-xs text-muted-foreground">
                 Achievement progress (
@@ -131,8 +132,10 @@ export function GoalDetailPage() {
               </div>
             </div>
             <div>
-              <p className="text-xs text-muted-foreground">Focus time invested</p>
-              <p className="mt-1 text-sm">Tracked once the focus timer arrives (Phase 2).</p>
+              <p className="mb-2 text-xs text-muted-foreground">
+                Focus time invested (measured separately from progress)
+              </p>
+              <GoalFocusStats goalId={g.id} />
             </div>
           </div>
         </section>

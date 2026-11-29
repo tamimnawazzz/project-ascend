@@ -18,7 +18,7 @@ export function AppShell() {
         <MobileTopBar />
         <main
           id="main"
-          className="mx-auto w-full max-w-5xl flex-1 px-4 pt-6 pb-28 md:px-8 md:pt-10 md:pb-12"
+          className="mx-auto w-full max-w-5xl min-w-0 flex-1 px-4 pt-6 pb-28 md:px-8 md:pt-10 md:pb-12"
         >
           <Outlet />
         </main>

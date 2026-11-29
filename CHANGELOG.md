@@ -6,6 +6,15 @@ All notable changes to Project Ascend. Format based on Keep a Changelog.
 
 ### Added
 
+- 2026-11-30 — Phase 3 dashboard & analytics (verified locally: 193 pgTAP, 103 unit, 31 E2E): database-side analytics (series, breakdowns, summaries, records, streaks) split at local midnight; Analytics page with 10 views, 8 date presets, scope filters, previous-period comparison and table views; Home dashboard; focus stats on goal and project pages.
+
+### Fixed
+
+- 2026-11-30 — Analytics accepted a reversed date range silently (migration 0701).
+- 2026-11-30 — Analytics page was wider than phone screens, making Android Chrome zoom out.
+- 2026-11-30 — Scrolled-to or keyboard-focused controls could hide under the sticky mobile header.
+- 2026-11-30 — Focus "today" total could briefly over-count in Pomodoro after a pause.
+
 - 2026-11-30 — Phase 2 focus timer (verified locally: 151 pgTAP, 78 unit, 25 E2E): stopwatch and Pomodoro with server-timestamp segments, single active session, idempotent RPCs, abandoned-session review, server-side interval capping, focus XP and corrections, midnight/DST-split daily totals, Focus screen, mini timer, cross-tab sync, offline retry, focus settings.
 
 ### Fixed

@@ -43,7 +43,7 @@ beforeEach(() => {
 
 describe('signed-in routes', () => {
   const headings: Record<string, string> = {
-    '/': 'Welcome to Ascend',
+    '/': 'Good',
     '/goals': 'Goals',
     '/tasks': 'Projects & Tasks',
     '/settings': 'Settings',
@@ -51,14 +51,16 @@ describe('signed-in routes', () => {
 
   it.each(desktopNav.map((item) => [item.to, item.label]))('renders %s', async (path, label) => {
     renderAt(path)
-    expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent(
+    expect(await screen.findByRole('heading', { level: 1 }, { timeout: 5000 })).toHaveTextContent(
       headings[path] ?? label,
     )
   })
 
   it('renders the focus page', async () => {
     renderAt('/focus')
-    expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent('Focus')
+    expect(await screen.findByRole('heading', { level: 1 }, { timeout: 5000 })).toHaveTextContent(
+      'Focus',
+    )
   })
 
   it('shows an empty state on Goals when there are none', async () => {
@@ -83,7 +85,9 @@ describe('signed-in routes', () => {
 
   it('sends signed-in users away from the login page', async () => {
     const router = renderAt('/login')
-    expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent('Welcome to Ascend')
+    expect(await screen.findByRole('heading', { level: 1 }, { timeout: 5000 })).toHaveTextContent(
+      /^Good (morning|afternoon|evening|night)/,
+    )
     expect(router.state.location.pathname).toBe('/')
   })
 

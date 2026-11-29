@@ -78,3 +78,13 @@ Written in `supabase/migrations/20261130000100…000500`. Differences from the d
 - **XP corrections:** `xp_transactions.amount` may be negative only for `event_type = 'focus_correction'`, which never exceeds what that session earned.
 - **user_progression.lifetime_focus_seconds** added.
 - Deleting a task, project or goal keeps its focus sessions (links set to null).
+
+## Phase 3 implementation notes (2026-11-30)
+
+`…0700_analytics.sql`, `…0701_analytics_range_check.sql` — functions only, no new tables:
+
+- `private.focus_slices(uid, from, to, filters)` — the single source of truth: per-day slices of closed segments of non-discarded sessions, split at local midnight. All analytics build on it.
+- `analytics_series`, `analytics_breakdown`, `analytics_summary`, `analytics_records` (SECURITY DEFINER, scoped to `auth.uid()`), ranges up to 3700 days.
+- History is bucketed with the **current** profile timezone; changing timezone re-buckets past days.
+- A day counts towards a streak with at least 1 minute of focus. Today without focus does not break a streak that ran until yesterday.
+- New index `focus_segments (user_id, ended_at)` for range queries.

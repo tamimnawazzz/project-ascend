@@ -1,23 +1,6 @@
 import { ComingSoon } from '@/components/ComingSoon'
 import { routes } from '@/app/navigation'
 
-export function AnalyticsPage() {
-  return (
-    <ComingSoon
-      title="Focus Analytics"
-      description="Where your focus time actually goes."
-      icon={routes.analytics.icon}
-      phase={3}
-      features={[
-        'Daily, weekly and monthly charts',
-        'Time per goal, project and task',
-        'Period comparisons',
-        'Consistency heatmap and records',
-      ]}
-    />
-  )
-}
-
 export function StatusPage() {
   return (
     <ComingSoon

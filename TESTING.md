@@ -58,4 +58,10 @@
 
 Critical timer cases 1–13 above are covered by `supabase/tests/phase2_focus.test.sql` (DB) and `src/features/focus/domain.test.ts` (client). Device sleep and browser closure are covered by design (time derives from stored timestamps) and by the reload test, but **not yet tested on a real phone**.
 
+| 2026-11-30 | 3 | `npx supabase test db` | First run 191/192: reversed date range was accepted (real bug) → fixed in migration 0701. Later a tie-order flake in one test → made order-independent. Final: **Pass — 193/193** (3 consecutive runs) |
+| 2026-11-30 | 3 | `npm run check` | Pass — typecheck, lint, format, **103/103** unit tests (3 consecutive runs after fixing a timing flake in route tests) |
+| 2026-11-30 | 3 | `npm run test:e2e` | **Pass — 31 passed, 5 skipped**. Earlier runs: browser crashes from 6 parallel workers on 8 GB (now 3 workers); a real mobile bug (Analytics wider than the screen) caught by a new device-width test, which was shown to fail without the fix |
+| 2026-11-30 | 3 | Palette validator (dataviz skill), light on #ffffff and dark on #13161d | Categorical: all checks pass; 3 light slots < 3:1 → legend + table view provided. A gray "previous period" colour failed the chroma check → replaced with categorical slot 2 |
+| 2026-11-30 | 3 | Manual (desktop 1280 + phone 375, dark mode) with sample data from `supabase/dev/seed_visual_check.sql` | Found and fixed: odd axis ticks, near-invisible "No goal" slice, ambiguous month labels ("Nov 25"), mislabelled "this week" on Home |
+
 Not yet done: real-device testing (needs a deployed or LAN-served build; planned for Phase 2 timer checks and Phase 6).

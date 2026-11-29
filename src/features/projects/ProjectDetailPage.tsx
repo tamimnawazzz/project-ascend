@@ -15,6 +15,7 @@ import { TaskList } from '@/features/tasks/TaskList'
 import { taskItems } from '@/features/tasks/domain'
 import { useDeleteProject, useProject, useSaveProject } from './api'
 import { ProjectFormDialog } from './ProjectFormDialog'
+import { ProjectFocusStats } from '@/features/analytics/FocusStats'
 
 export function ProjectDetailPage() {
   const { id } = useParams()
@@ -82,8 +83,11 @@ export function ProjectDetailPage() {
             {formatDateKey(p.deadline, { dateStyle: 'medium' })}
           </span>
         )}
-        <span>Focus time: tracked from Phase 2</span>
       </div>
+
+      <section aria-label="Focus time" className="mb-6 rounded-xl border bg-card p-4">
+        <ProjectFocusStats projectId={p.id} />
+      </section>
 
       <div className="grid gap-4">
         <QuickAdd
