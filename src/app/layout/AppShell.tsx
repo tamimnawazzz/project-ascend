@@ -1,4 +1,5 @@
 import { Outlet } from 'react-router'
+import { MiniTimer } from '@/features/focus/MiniTimer'
 import { DesktopSidebar } from './DesktopSidebar'
 import { MobileBottomNav } from './MobileBottomNav'
 import { MobileTopBar } from './MobileTopBar'
@@ -22,6 +23,7 @@ export function AppShell() {
           <Outlet />
         </main>
       </div>
+      <MiniTimer />
       <MobileBottomNav />
     </div>
   )

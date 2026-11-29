@@ -4,6 +4,7 @@ import { cn } from '@/lib/utils'
 import { useTheme, type ThemePreference } from '@/lib/theme'
 import { ProfileSettings } from '@/features/profile/ProfileSettings'
 import { AccountSettings } from '@/features/profile/AccountSettings'
+import { FocusSettings } from '@/features/focus/FocusSettings'
 
 const themeOptions: { value: ThemePreference; label: string; icon: typeof Sun }[] = [
   { value: 'light', label: 'Light', icon: Sun },
@@ -50,12 +51,12 @@ export function SettingsPage() {
           </div>
         </section>
 
+        <FocusSettings />
+
         <AccountSettings />
       </div>
 
-      <p className="mt-6 text-sm text-muted-foreground">
-        Focus-timer and notification settings arrive in Phases 2 and 5.
-      </p>
+      <p className="mt-6 text-sm text-muted-foreground">Notification settings arrive in Phase 5.</p>
     </>
   )
 }

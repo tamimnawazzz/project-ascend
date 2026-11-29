@@ -48,4 +48,11 @@
 | 2026-11-30 | 1 | `npm run test:e2e` (local stack; desktop Chromium, Pixel 7, iPhone 15 WebKit) | **Pass — 20 passed, 1 skipped** (mobile-only test on desktop) |
 | 2026-11-30 | 1 | Manual: register → confirm via Mailpit → signed in (375×812); Week view at 1280×800 | Works; layout OK |
 
+| 2026-11-30 | 2 | `npx supabase test db` | First run 73/74 — daily totals counted empty days as 24 h (real bug, fixed). Re-run: **Pass — 151/151** (77 Phase 1 + 74 timer) |
+| 2026-11-30 | 2 | `npm run check` | Pass — typecheck, lint, format, 78/78 unit tests |
+| 2026-11-30 | 2 | `npm run test:e2e` | **Pass — 25 passed, 5 skipped** (device-specific skips) |
+| 2026-11-30 | 2 | Manual browser check (375×812) | Found: stale sign-in after DB reset showed a raw error → fixed (session verified with server on startup); timer, today total and mini timer render correctly |
+
+Critical timer cases 1–13 above are covered by `supabase/tests/phase2_focus.test.sql` (DB) and `src/features/focus/domain.test.ts` (client). Device sleep and browser closure are covered by design (time derives from stored timestamps) and by the reload test, but **not yet tested on a real phone**.
+
 Not yet done: real-device testing (needs a deployed or LAN-served build; planned for Phase 2 timer checks and Phase 6).

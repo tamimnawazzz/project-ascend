@@ -67,3 +67,14 @@ Written in `supabase/migrations/20261130000100…000500`. Differences from the d
 - **RPC-only fields:** task completion (`status = completed`, `completed_at`), milestone `completed_at`, occurrence rows and the schedule generation cursor can only change inside server functions. Triggers enforce this using a transaction flag that each RPC sets and clears.
 - **"Planned task" XP rule:** a top-level task earns `task_completed` XP once if it had a planned date, a due date, or was moved out of the inbox. Subtasks and plain inbox captures earn nothing. Each recurring occurrence earns once.
 - **Account deletion** runs `delete from auth.users` inside a SECURITY DEFINER function. If the hosted project refuses this, the fallback is an Edge Function using the service role — to be confirmed when the tests run.
+
+## Phase 2 implementation notes (2026-11-30)
+
+`supabase/migrations/20261130000600_focus_timer.sql`:
+
+- **focus_sessions** stores `task_id`, `project_id` and `goal_id` as they were at focus time (derived server-side). If a project later moves to another goal, past sessions keep the original goal — time is attributed to what you were working towards then.
+- **No `needs_review` column:** a session needs review when its open segment is older than `focus_preferences.abandoned_threshold_minutes`; this is computed, not stored.
+- **Pomodoro state** on the session: `config` (settings snapshot), `interval_index`, `interval_focus_base`, `break_kind`, `break_started_at`.
+- **XP corrections:** `xp_transactions.amount` may be negative only for `event_type = 'focus_correction'`, which never exceeds what that session earned.
+- **user_progression.lifetime_focus_seconds** added.
+- Deleting a task, project or goal keeps its focus sessions (links set to null).

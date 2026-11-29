@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   addDays,
+  msSinceLocalMidnight,
   dayOfWeek,
   relativeDateLabel,
   startOfWeek,
@@ -53,5 +54,13 @@ describe('relativeDateLabel', () => {
     expect(relativeDateLabel('2026-11-30', '2026-11-30')).toBe('Today')
     expect(relativeDateLabel('2026-12-01', '2026-11-30')).toBe('Tomorrow')
     expect(relativeDateLabel('2026-11-29', '2026-11-30')).toBe('Yesterday')
+  })
+})
+
+describe('msSinceLocalMidnight', () => {
+  it('measures from midnight in the given timezone', () => {
+    const instant = Date.UTC(2026, 10, 29, 20, 30, 15) // 20:30:15 UTC = 02:30:15 in Dhaka
+    expect(msSinceLocalMidnight('UTC', instant)).toBe(((20 * 60 + 30) * 60 + 15) * 1000)
+    expect(msSinceLocalMidnight('Asia/Dhaka', instant)).toBe(((2 * 60 + 30) * 60 + 15) * 1000)
   })
 })

@@ -81,7 +81,9 @@ export const appRoutes: RouteObject[] = [
               },
               {
                 path: 'focus',
-                lazy: async () => ({ Component: (await placeholders()).FocusPage }),
+                lazy: async () => ({
+                  Component: (await import('@/features/focus/FocusPage')).FocusPage,
+                }),
               },
               {
                 path: 'analytics',

@@ -88,3 +88,16 @@ export function listTimezones(): string[] {
 export function deviceTimezone(): string {
   return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
 }
+
+/** Milliseconds elapsed since local midnight in the given timezone. */
+export function msSinceLocalMidnight(timezone: string, nowMs: number = Date.now()): number {
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: timezone,
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23',
+  }).formatToParts(new Date(nowMs))
+  const get = (t: string) => Number(parts.find((p) => p.type === t)?.value ?? 0)
+  return ((get('hour') * 60 + get('minute')) * 60 + get('second')) * 1000 + (nowMs % 1000)
+}

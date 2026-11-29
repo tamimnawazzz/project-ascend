@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
-import { CalendarPlus, Pencil, Plus, SkipForward, Trash2 } from 'lucide-react'
+import { CalendarPlus, Pencil, Plus, SkipForward, Timer, Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -167,6 +167,17 @@ export function TaskSheet({ task, allTasks, schedule, occurrence, onClose }: Pro
                 )}
 
                 <div className="flex flex-wrap gap-2">
+                  {task.status !== 'completed' && task.status !== 'cancelled' && (
+                    <Button
+                      size="sm"
+                      asChild
+                      className="bg-focus text-focus-foreground hover:bg-focus/90"
+                    >
+                      <Link to={`/focus?task=${task.id}`} onClick={onClose}>
+                        <Timer aria-hidden /> Focus
+                      </Link>
+                    </Button>
+                  )}
                   <Button size="sm" variant="outline" onClick={() => setEditing(task)}>
                     <Pencil aria-hidden /> Edit
                   </Button>

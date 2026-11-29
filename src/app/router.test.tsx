@@ -3,7 +3,7 @@ import { createMemoryRouter, RouterProvider } from 'react-router'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 // Routes are tested against a fake Supabase client (see src/test/fakeSupabase.ts).
-const state = vi.hoisted(() => ({ signedIn: true, configured: true }))
+const state = vi.hoisted(() => ({ signedIn: true, configured: true, revoked: false }))
 
 vi.mock('@/lib/supabase', async () => {
   const { createFakeSupabase } = await import('@/test/fakeSupabase')
@@ -12,7 +12,7 @@ vi.mock('@/lib/supabase', async () => {
     get isSupabaseConfigured() {
       return state.configured
     },
-    getSupabase: () => (client ??= createFakeSupabase(state.signedIn)),
+    getSupabase: () => (client ??= createFakeSupabase(state.signedIn, state.revoked)),
     resetFake: () => {
       client = null
     },
@@ -37,6 +37,7 @@ function renderAt(path: string) {
 beforeEach(() => {
   state.signedIn = true
   state.configured = true
+  state.revoked = false
   supabaseModule.resetFake()
 })
 
@@ -119,6 +120,15 @@ describe('signed-out routes', () => {
     expect(
       await screen.findByRole('heading', { name: 'Link expired or invalid' }),
     ).toBeInTheDocument()
+  })
+})
+
+describe('revoked session', () => {
+  it('signs out locally and asks to sign in when the server rejects the stored session', async () => {
+    state.revoked = true
+    const router = renderAt('/focus')
+    expect(await screen.findByRole('heading', { name: 'Sign in' })).toBeInTheDocument()
+    expect(router.state.location.pathname).toBe('/login')
   })
 })
 

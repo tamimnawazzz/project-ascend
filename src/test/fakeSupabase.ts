@@ -46,11 +46,19 @@ function query(table: string) {
   return chain
 }
 
-export function createFakeSupabase(signedIn: boolean) {
+export function createFakeSupabase(signedIn: boolean, revoked = false) {
   const session = signedIn ? { user: fakeUser, access_token: 'x' } : null
   return {
     auth: {
       getSession: vi.fn().mockResolvedValue({ data: { session }, error: null }),
+      getUser: vi.fn().mockResolvedValue(
+        revoked
+          ? {
+              data: { user: null },
+              error: { status: 403, code: 'bad_jwt', message: 'invalid JWT' },
+            }
+          : { data: { user: session?.user ?? null }, error: null },
+      ),
       onAuthStateChange: vi
         .fn()
         .mockReturnValue({ data: { subscription: { unsubscribe: vi.fn() } } }),

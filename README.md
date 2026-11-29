@@ -4,7 +4,7 @@
 
 A mobile-first productivity and progression PWA: goals → projects → tasks → focus sessions → analytics → XP.
 
-**Current status:** Phase 1 done and verified on the local database: accounts, goals, milestones, projects, tasks, subtasks, recurring tasks, daily and weekly planning, data export and account deletion. Next: Phase 2 (focus timer).
+**Current status:** Phases 0–2 done and verified on the local database: accounts, goals, projects, tasks with recurrence and planning, and the focus timer (stopwatch and Pomodoro, recovery, multi-tab, XP). Real-phone testing of the timer is pending. Next: Phase 3 (dashboard and analytics).
 
 ## Documents
 
@@ -73,5 +73,5 @@ src/pages/       route pages (feature folders arrive with each phase)
 src/styles/      design tokens (index.css)
 e2e/             Playwright specs
 supabase/        config.jsonc, migrations/, tests/ (pgTAP)
-src/features/    auth, goals, projects, tasks, profile
+src/features/    auth, goals, projects, tasks, profile, focus
 ```

@@ -48,21 +48,25 @@ Not yet verified (planned): real phone testing (Phase 2), hosted Supabase projec
 
 Known follow-up: shadcn's installer adds a stray `cn` package and wrong imports each time it runs — remove/fix after `npx shadcn add`.
 
-## Phase 2 — Focus timer _(highest priority)_
+## Phase 2 — Focus timer _(complete, verified locally; real-phone test pending)_
 
-- [ ] Migrations: focus_preferences, focus_sessions, focus_segments, focus_events + indexes + RLS (SELECT only)
-- [ ] RPCs: start/pause/resume/break/skip/next/finish/discard/get_active/correct
-- [ ] xp ledger + `award_xp` + focus XP on finish (idempotent)
-- [ ] pgTAP: single active session, concurrent starts, duplicate request ids, state-machine rejections, segment math, XP exactly once
-- [ ] Pure TS timer domain module (elapsed calc, Pomodoro schedule, clock offset) + unit tests
-- [ ] Timer screen: mode switch, task picker with quick-create, big display, controls, daily total/target
-- [ ] Mini-timer pill on every screen
-- [ ] Recovery on load/visibility/online; BroadcastChannel multi-tab; cross-device refresh
-- [ ] Abandoned-session review flow
-- [ ] Session history with edit/delete (per decision D-8)
-- [ ] E2E: start → pause → resume → refresh → recover → finish; two-tab test; offline-then-online test
-- [ ] Manual test on a real phone (screen lock / app switch)
-- [ ] **Gate:** all critical timer tests green before Phase 3
+- [x] Migration `20261130000600_focus_timer.sql`: focus_preferences, focus_sessions, focus_segments, focus_events; partial unique index (one active session per user); one open segment per session; RLS (sessions/segments/events read-only to clients)
+- [x] RPCs: focus_get_active, focus_start, focus_pause, focus_resume, focus_start_break, focus_next_interval, focus_finish (with review), focus_discard, focus_set_context, focus_trim_session, focus_delete_session, focus_daily_totals
+- [x] Idempotency (request ids), per-user advisory lock, wrong-state calls return current state instead of failing
+- [x] Pomodoro intervals capped server-side; breaks never counted
+- [x] Abandoned-session review: open segment over the threshold (default 4 h) needs a corrected end time or explicit confirmation
+- [x] Focus XP once per session (1 XP/min); shortening/deleting a session removes only XP that session earned (D-8)
+- [x] Daily totals split at local midnight, DST-safe (bug found by tests and fixed: empty days counted as 24 h)
+- [x] pgTAP: 74 timer tests, 151 total passing
+- [x] Timer logic as pure functions (`src/features/focus/domain.ts`) + 16 unit tests; time always derived from server timestamps with clock-offset correction
+- [x] Focus screen: stopwatch/Pomodoro, task/project/goal picker with quick task creation, Start/Pause/Resume/Finish/Discard/Skip break/Start next interval, today's total vs target, recent sessions with shorten/delete
+- [x] Mini timer on every screen; "Focus" button on tasks; timer in the tab title
+- [x] Recovery on load/focus/reconnect; cross-tab sync (BroadcastChannel); cross-device polling every 15 s
+- [x] Safe retries after network loss (same request id)
+- [x] Focus settings (intervals, daily target, review threshold, default mode)
+- [x] Stale/revoked sign-in detected on startup → clean sign-out (bug found during browser check)
+- [x] E2E: start → pause → resume → refresh → recover → mini timer → two tabs → finish → discard; Pomodoro auto-break + XP; offline pause retried once — all passing
+- [ ] Manual test on a real phone (screen lock, app switching, sleep) — needs the app reachable from the phone (LAN or deployed); see TESTING.md
 
 ## Phase 3 — Dashboard & analytics
 

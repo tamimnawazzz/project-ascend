@@ -23,7 +23,93 @@ export type Database = {
           }
         },"public": {
           Tables: {
-            "goal_milestones": {
+            "focus_events": {
+                  Row: {
+                    "id": string,"occurred_at": string,"payload": NonNullable<Json>,"request_id": string,"session_id": string | null,"type": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: string,"occurred_at"?: string,"payload"?: NonNullable<Json>,"request_id": string,"session_id"?: string | null,"type": string,"user_id": string
+                  }
+                  Update: {
+                    "id"?: string,"occurred_at"?: string,"payload"?: NonNullable<Json>,"request_id"?: string,"session_id"?: string | null,"type"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "focus_events_session_id_fkey"
+      columns: ["session_id"]
+isOneToOne: false
+      referencedRelation: "focus_sessions"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"focus_preferences": {
+                  Row: {
+                    "abandoned_threshold_minutes": number,"created_at": string,"daily_target_minutes": number | null,"default_mode": string,"focus_minutes": number,"long_break_every": number,"long_break_minutes": number,"short_break_minutes": number,"updated_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "abandoned_threshold_minutes"?: number,"created_at"?: string,"daily_target_minutes"?: number | null,"default_mode"?: string,"focus_minutes"?: number,"long_break_every"?: number,"long_break_minutes"?: number,"short_break_minutes"?: number,"updated_at"?: string,"user_id"?: string
+                  }
+                  Update: {
+                    "abandoned_threshold_minutes"?: number,"created_at"?: string,"daily_target_minutes"?: number | null,"default_mode"?: string,"focus_minutes"?: number,"long_break_every"?: number,"long_break_minutes"?: number,"short_break_minutes"?: number,"updated_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"focus_segments": {
+                  Row: {
+                    "created_at": string,"end_reason": string | null,"ended_at": string | null,"id": string,"session_id": string,"started_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"end_reason"?: string | null,"ended_at"?: string | null,"id"?: string,"session_id": string,"started_at": string,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"end_reason"?: string | null,"ended_at"?: string | null,"id"?: string,"session_id"?: string,"started_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "focus_segments_session_id_fkey"
+      columns: ["session_id"]
+isOneToOne: false
+      referencedRelation: "focus_sessions"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"focus_sessions": {
+                  Row: {
+                    "break_kind": string | null,"break_started_at": string | null,"config": NonNullable<Json>,"created_at": string,"ended_at": string | null,"goal_id": string | null,"id": string,"interval_focus_base": number,"interval_index": number,"mode": string,"note": string | null,"project_id": string | null,"started_at": string,"status": string,"task_id": string | null,"total_focus_seconds": number,"updated_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "break_kind"?: string | null,"break_started_at"?: string | null,"config"?: NonNullable<Json>,"created_at"?: string,"ended_at"?: string | null,"goal_id"?: string | null,"id"?: string,"interval_focus_base"?: number,"interval_index"?: number,"mode": string,"note"?: string | null,"project_id"?: string | null,"started_at": string,"status": string,"task_id"?: string | null,"total_focus_seconds"?: number,"updated_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "break_kind"?: string | null,"break_started_at"?: string | null,"config"?: NonNullable<Json>,"created_at"?: string,"ended_at"?: string | null,"goal_id"?: string | null,"id"?: string,"interval_focus_base"?: number,"interval_index"?: number,"mode"?: string,"note"?: string | null,"project_id"?: string | null,"started_at"?: string,"status"?: string,"task_id"?: string | null,"total_focus_seconds"?: number,"updated_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "focus_sessions_goal_id_fkey"
+      columns: ["goal_id"]
+isOneToOne: false
+      referencedRelation: "goals"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "focus_sessions_project_id_fkey"
+      columns: ["project_id"]
+isOneToOne: false
+      referencedRelation: "projects"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "focus_sessions_task_id_fkey"
+      columns: ["task_id"]
+isOneToOne: false
+      referencedRelation: "tasks"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"goal_milestones": {
                   Row: {
                     "completed_at": string | null,"created_at": string,"due_date": string | null,"goal_id": string,"id": string,"sort_order": number,"title": string,"updated_at": string,"user_id": string
                   }
@@ -191,14 +277,14 @@ isOneToOne: false
                   ]
                 },"user_progression": {
                   Row: {
-                    "total_xp": number,"updated_at": string,"user_id": string
+                    "lifetime_focus_seconds": number,"total_xp": number,"updated_at": string,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "total_xp"?: number,"updated_at"?: string,"user_id": string
+                    "lifetime_focus_seconds"?: number,"total_xp"?: number,"updated_at"?: string,"user_id": string
                   }
                   Update: {
-                    "total_xp"?: number,"updated_at"?: string,"user_id"?: string
+                    "lifetime_focus_seconds"?: number,"total_xp"?: number,"updated_at"?: string,"user_id"?: string
                   }
                   Relationships: [
                     
@@ -254,6 +340,44 @@ isOneToOne: false
                            },
 "export_my_data":
 { Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"focus_daily_totals":
+{ Args: { "p_from": string,"p_to": string }; Returns: {
+              "day": string,"focus_seconds": number
+            }[]
+                           },
+"focus_delete_session":
+{ Args: { "p_request_id": string,"p_session_id": string }; Returns: Json
+                           },
+"focus_discard":
+{ Args: { "p_request_id": string,"p_session_id": string }; Returns: Json
+                           },
+"focus_finish":
+{ Args: { "p_confirm_long"?: boolean,"p_corrected_end"?: string,"p_request_id": string,"p_session_id": string }; Returns: Json
+                           },
+"focus_get_active":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"focus_next_interval":
+{ Args: { "p_request_id": string,"p_session_id": string }; Returns: Json
+                           },
+"focus_pause":
+{ Args: { "p_request_id": string,"p_session_id": string }; Returns: Json
+                           },
+"focus_resume":
+{ Args: { "p_request_id": string,"p_session_id": string }; Returns: Json
+                           },
+"focus_set_context":
+{ Args: { "p_goal_id"?: string,"p_project_id"?: string,"p_request_id": string,"p_session_id": string,"p_task_id"?: string }; Returns: Json
+                           },
+"focus_start":
+{ Args: { "p_goal_id"?: string,"p_mode": string,"p_project_id"?: string,"p_request_id": string,"p_task_id"?: string }; Returns: Json
+                           },
+"focus_start_break":
+{ Args: { "p_request_id": string,"p_session_id": string }; Returns: Json
+                           },
+"focus_trim_session":
+{ Args: { "p_focus_seconds": number,"p_request_id": string,"p_session_id": string }; Returns: Json
                            },
 "generate_occurrences":
 { Args: { "p_until"?: string }; Returns: number

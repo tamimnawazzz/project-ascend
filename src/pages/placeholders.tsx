@@ -1,23 +1,6 @@
 import { ComingSoon } from '@/components/ComingSoon'
 import { routes } from '@/app/navigation'
 
-export function FocusPage() {
-  return (
-    <ComingSoon
-      title="Focus"
-      description="Select a task, press start, do deep work."
-      icon={routes.focus.icon}
-      phase={2}
-      features={[
-        'Stopwatch and Pomodoro',
-        'Survives refresh and sleep',
-        'Linked to goals, projects and tasks',
-        'Session history',
-      ]}
-    />
-  )
-}
-
 export function AnalyticsPage() {
   return (
     <ComingSoon

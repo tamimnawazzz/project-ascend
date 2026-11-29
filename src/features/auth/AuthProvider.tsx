@@ -16,21 +16,36 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const supabase = getSupabase()
     let active = true
 
-    supabase.auth
-      .getSession()
-      .then(({ data, error }) => {
-        if (!active) return
-        if (error) {
-          console.error('[auth] getSession failed', error)
-          toast.error('Could not restore your session. Please sign in again.')
+    const restore = async () => {
+      const { data, error } = await supabase.auth.getSession()
+      if (error) {
+        console.error('[auth] getSession failed', error)
+        toast.error('Could not restore your session. Please sign in again.')
+      }
+      let restored = data.session
+      // The stored session is only a local copy: confirm with the server that it is still
+      // valid (the account may have been deleted, or the session revoked on another device).
+      if (restored) {
+        const check = await supabase.auth.getUser()
+        const status = check.error?.status
+        if (check.error && (status === 401 || status === 403 || status === 404)) {
+          console.warn('[auth] stored session rejected by server', status, check.error.code)
+          await supabase.auth.signOut({ scope: 'local' })
+          toast.info('Your session has ended. Please sign in again.')
+          restored = null
+        } else if (check.error) {
+          // Offline or server unreachable: keep the local session; requests will retry.
+          console.warn('[auth] could not verify session', check.error.message)
         }
-        setSession(data.session)
-        setReady(true)
-      })
-      .catch((err: unknown) => {
-        console.error('[auth] getSession threw', err)
-        if (active) setReady(true)
-      })
+      }
+      if (!active) return
+      setSession(restored)
+      setReady(true)
+    }
+    restore().catch((err: unknown) => {
+      console.error('[auth] session restore threw', err)
+      if (active) setReady(true)
+    })
 
     const { data } = supabase.auth.onAuthStateChange((event, next) => {
       setSession(next)
