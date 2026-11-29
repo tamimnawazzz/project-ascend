@@ -4,7 +4,7 @@
 
 A mobile-first productivity and progression PWA: goals → projects → tasks → focus sessions → analytics → XP.
 
-**Current status:** Phase 0 (project foundation) done. The app shell runs, with navigation, themes and tooling. Features arrive from Phase 1 onward.
+**Current status:** Phase 1 done and verified on the local database: accounts, goals, milestones, projects, tasks, subtasks, recurring tasks, daily and weekly planning, data export and account deletion. Next: Phase 2 (focus timer).
 
 ## Documents
 
@@ -34,23 +34,34 @@ React · TypeScript · Vite · Tailwind CSS · shadcn/ui · React Router · TanS
 ```powershell
 npm install
 npx playwright install chromium webkit   # once, for end-to-end tests
+npx supabase start                       # local database (Docker Desktop must be running)
+```
+
+Create `.env.local` (gitignored) from `.env.example`, using the `API_URL` and `PUBLISHABLE_KEY` that `npx supabase status` prints for the local stack. Then:
+
+```powershell
 npm run dev                              # http://localhost:5173
 ```
 
-Until Supabase is configured the app runs as a shell: navigation and theme work, and the console and the Settings page say Supabase is not configured. To configure it (Phase 1), copy `.env.example` to `.env.local` and fill in the project URL and **publishable** key. Never put the secret/service-role key in any `VITE_` variable — the app refuses `sb_secret_` keys.
+- Sign-up emails go to the local test inbox (Mailpit) at http://127.0.0.1:54324 (database admin UI: http://127.0.0.1:54323). Nothing is sent to real addresses.
+- Never put the secret/service-role key in any `VITE_` variable — the app refuses `sb_secret_` keys.
+- No hosted Supabase project is connected yet; that needs the product owner's approval.
 
 ## Scripts
 
-| Command              | What it does                                         |
-| -------------------- | ---------------------------------------------------- |
-| `npm run dev`        | Start the dev server                                 |
-| `npm run build`      | Type-check and build for production into `dist/`     |
-| `npm run preview`    | Serve the production build on port 4173              |
-| `npm run check`      | Type-check, lint, format check and unit tests        |
-| `npm test`           | Unit and component tests (Vitest)                    |
-| `npm run test:e2e`   | End-to-end tests (Playwright; desktop, Android, iOS) |
-| `npm run format`     | Auto-format all files                                |
-| `npx supabase <cmd>` | Supabase CLI (local stack needs Docker)              |
+| Command              | What it does                                                  |
+| -------------------- | ------------------------------------------------------------- |
+| `npm run dev`        | Start the dev server                                          |
+| `npm run build`      | Type-check and build for production into `dist/`              |
+| `npm run preview`    | Serve the production build on port 4173                       |
+| `npm run check`      | Type-check, lint, format check and unit tests                 |
+| `npm test`           | Unit and component tests (Vitest)                             |
+| `npm run test:e2e`   | End-to-end tests (Playwright; desktop, Android, iOS)          |
+| `npm run format`     | Auto-format all files                                         |
+| `npm run db:test`    | Database tests (pgTAP) against the local stack                |
+| `npm run db:types`   | Regenerate `src/lib/database.types.ts`                        |
+| `npm run db:reset`   | Rebuild the local database from migrations (wipes local data) |
+| `npx supabase <cmd>` | Supabase CLI (local stack needs Docker)                       |
 
 ## Project layout
 
@@ -61,5 +72,6 @@ src/lib/         env validation, Supabase client, theme, query client, utils
 src/pages/       route pages (feature folders arrive with each phase)
 src/styles/      design tokens (index.css)
 e2e/             Playwright specs
-supabase/        Supabase CLI config (migrations from Phase 1)
+supabase/        config.jsonc, migrations/, tests/ (pgTAP)
+src/features/    auth, goals, projects, tasks, profile
 ```

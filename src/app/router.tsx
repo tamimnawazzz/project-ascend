@@ -3,31 +3,109 @@ import { AppShell } from './layout/AppShell'
 import { RouteError } from './RouteError'
 import { HomePage } from '@/pages/HomePage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
+import { GuestOnly, RequireAuth } from '@/features/auth/RequireAuth'
 
-// Feature sections are code-split: each loads only when first visited.
+// Sections are code-split: each loads only when first visited.
 const placeholders = () => import('@/pages/placeholders')
 
 export const appRoutes: RouteObject[] = [
   {
-    element: <AppShell />,
     errorElement: <RouteError />,
     children: [
-      { index: true, element: <HomePage /> },
-      { path: 'goals', lazy: async () => ({ Component: (await placeholders()).GoalsPage }) },
-      { path: 'tasks', lazy: async () => ({ Component: (await placeholders()).TasksPage }) },
-      { path: 'calendar', lazy: async () => ({ Component: (await placeholders()).CalendarPage }) },
-      { path: 'focus', lazy: async () => ({ Component: (await placeholders()).FocusPage }) },
       {
-        path: 'analytics',
-        lazy: async () => ({ Component: (await placeholders()).AnalyticsPage }),
+        element: <GuestOnly />,
+        children: [
+          {
+            path: 'login',
+            lazy: async () => ({
+              Component: (await import('@/features/auth/pages/LoginPage')).LoginPage,
+            }),
+          },
+          {
+            path: 'register',
+            lazy: async () => ({
+              Component: (await import('@/features/auth/pages/RegisterPage')).RegisterPage,
+            }),
+          },
+          {
+            path: 'forgot-password',
+            lazy: async () => ({
+              Component: (await import('@/features/auth/pages/ForgotPasswordPage'))
+                .ForgotPasswordPage,
+            }),
+          },
+        ],
       },
-      { path: 'habits', lazy: async () => ({ Component: (await placeholders()).HabitsPage }) },
-      { path: 'status', lazy: async () => ({ Component: (await placeholders()).StatusPage }) },
       {
-        path: 'settings',
-        lazy: async () => ({ Component: (await import('@/pages/SettingsPage')).SettingsPage }),
+        // Reached from the recovery email: the user has a temporary session here.
+        path: 'reset-password',
+        lazy: async () => ({
+          Component: (await import('@/features/auth/pages/ResetPasswordPage')).ResetPasswordPage,
+        }),
       },
-      { path: '*', element: <NotFoundPage /> },
+      {
+        element: <RequireAuth />,
+        children: [
+          {
+            element: <AppShell />,
+            children: [
+              { index: true, element: <HomePage /> },
+              {
+                path: 'goals',
+                lazy: async () => ({
+                  Component: (await import('@/features/goals/GoalsPage')).GoalsPage,
+                }),
+              },
+              {
+                path: 'goals/:id',
+                lazy: async () => ({
+                  Component: (await import('@/features/goals/GoalDetailPage')).GoalDetailPage,
+                }),
+              },
+              {
+                path: 'tasks',
+                lazy: async () => ({
+                  Component: (await import('@/features/tasks/TasksPage')).TasksPage,
+                }),
+              },
+              {
+                path: 'projects/:id',
+                lazy: async () => ({
+                  Component: (await import('@/features/projects/ProjectDetailPage'))
+                    .ProjectDetailPage,
+                }),
+              },
+              {
+                path: 'calendar',
+                lazy: async () => ({ Component: (await placeholders()).CalendarPage }),
+              },
+              {
+                path: 'focus',
+                lazy: async () => ({ Component: (await placeholders()).FocusPage }),
+              },
+              {
+                path: 'analytics',
+                lazy: async () => ({ Component: (await placeholders()).AnalyticsPage }),
+              },
+              {
+                path: 'habits',
+                lazy: async () => ({ Component: (await placeholders()).HabitsPage }),
+              },
+              {
+                path: 'status',
+                lazy: async () => ({ Component: (await placeholders()).StatusPage }),
+              },
+              {
+                path: 'settings',
+                lazy: async () => ({
+                  Component: (await import('@/pages/SettingsPage')).SettingsPage,
+                }),
+              },
+              { path: '*', element: <NotFoundPage /> },
+            ],
+          },
+        ],
+      },
     ],
   },
 ]

@@ -2,7 +2,7 @@
 
 Legend: `[ ]` not started · `[~]` in progress · `[x]` done **and verified** (feature works, persists, tested). A UI alone never counts as done.
 
-## Phase 0 — Project foundation _(complete except the commit, which needs your Git identity)_
+## Phase 0 — Project foundation _(done)_
 
 - [x] Inspect working directory (empty, no Git repo) and toolchain
 - [x] Draft PRD, ARCHITECTURE, DATABASE_SCHEMA, IMPLEMENTATION_PLAN, TESTING, README, CHANGELOG, MASTER_PROMPT
@@ -20,28 +20,33 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done **and verified** (f
 - [x] npm scripts: `dev`, `build`, `preview`, `typecheck`, `lint`, `format`, `format:check`, `test`, `test:e2e`, `check`
 - [x] Supabase CLI as dev dependency (`npx supabase`); `supabase/config.jsonc` created with dev auth URLs
 - [x] Verify: dev server runs, build succeeds, lint/typecheck/format/tests pass, mobile + desktop + dark mode checked in a browser
-- [ ] First commit — blocked until Git `user.name`/`user.email` are set (see README)
+- [x] First commit (`d89b09a`)
 
 **Deliverable:** running, navigable application shell with tooling; no fake data. ✅
 
-## Phase 1 — Authentication & productivity hierarchy
+## Phase 1 — Authentication & productivity hierarchy _(complete, verified locally)_
 
-- [ ] Supabase project linked (local + hosted); type generation
-- [ ] Migrations: profiles, goals, goal_milestones, goal_targets, projects, tasks, task_schedules, task_occurrences + RLS + ownership triggers
-- [ ] pgTAP tests: RLS isolation between two users for every table; cross-owner FK rejection
-- [ ] Auth screens: register, verify email, login, logout, forgot/reset password, protected routes
-- [ ] Profile & preferences (timezone, week start, theme)
-- [ ] Goals CRUD + milestones + targets + archive
-- [ ] Projects CRUD + archive
-- [ ] Tasks CRUD, subtasks, tags, categories, archive/delete
-- [ ] Recurring tasks with occurrence generation
-- [ ] Daily planning (Today) and weekly planning views
-- [ ] `complete_task` RPC (XP hook stubbed until Phase 4 ledger exists — or ledger created early, see note)
-- [ ] Account deletion + data export
-- [ ] E2E: register → goal → project → task
-- [ ] Docs + commit
+- [x] Local Supabase stack (`npx supabase start`); migrations apply cleanly
+- [x] Generated database types (`npm run db:types`); `src/lib/types.check.ts` fails the type check if hand-written row types drift from the database
+- [x] Migrations: profiles, goals, goal_milestones, goal_targets, projects, tasks, task_schedules, task_occurrences + RLS + ownership triggers
+- [x] XP ledger created early: xp_rules, xp_transactions (append-only), user_progression, `private.award_xp`
+- [x] RPCs: complete_task, reopen_task, skip_occurrence, complete_milestone, reopen_milestone, generate_occurrences, export_my_data, delete_my_account
+- [x] pgTAP: 77/77 passing — RLS isolation for every table, cross-owner links rejected, anon denied, RPC-only completion, XP exactly once, recurrence, delete behaviour, export, account deletion
+- [x] Auth: register with email verification, login, logout, forgot/reset password, protected routes, open-redirect protection
+- [x] Profile & preferences: name, timezone, week start (theme stays per device)
+- [x] Goals: CRUD, archive, milestones (XP via RPC), focus targets, manual or milestone-based progress
+- [x] Projects: CRUD, archive, optional goal, task counts
+- [x] Tasks: CRUD, subtasks (one level), tags, categories, estimates, archive/delete, completion via RPC
+- [x] Recurring tasks: daily / weekdays / monthly rules generating individual occurrences; skip an occurrence
+- [x] Daily planning (Today + overdue) and weekly planning (7-day view, assign unplanned tasks to days)
+- [x] Account deletion (typed confirmation) + JSON data export
+- [x] Unit/route tests: 60/60
+- [x] E2E (local stack, 3 browser projects): register → confirm email → goal → milestone → project → task → complete → plan today → reload → second user isolated → sign out/in — 20 passed, 1 skipped (mobile-only on desktop)
+- [x] Docs + commit
 
-> Note: to avoid retrofitting rewards, the `xp_transactions` ledger and `award_xp` function will be created at the end of Phase 1/start of Phase 2 so that task and focus completions record XP from day one. The Status UI still arrives in Phase 4.
+Not yet verified (planned): real phone testing (Phase 2), hosted Supabase project (needs your approval before connecting), export/delete exercised through the UI by E2E (covered at database level by pgTAP).
+
+Known follow-up: shadcn's installer adds a stray `cn` package and wrong imports each time it runs — remove/fix after `npx shadcn add`.
 
 ## Phase 2 — Focus timer _(highest priority)_
 

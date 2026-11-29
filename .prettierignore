@@ -7,3 +7,4 @@ package-lock.json
 supabase/.temp
 MASTER_PROMPT.md
 supabase/config.jsonc
+src/lib/database.types.ts

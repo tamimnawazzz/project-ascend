@@ -37,4 +37,15 @@
 | 2026-11-29 | 0     | `npm run test:e2e` (desktop Chromium, Pixel 7, iPhone 15 WebKit)     | Pass — 17 passed, 1 skipped (mobile-only test on desktop project)          |
 | 2026-11-29 | 0     | Manual: dev server in browser at 375×812 (light + dark) and 1280×800 | Layout OK; only console error is the expected "Supabase is not configured" |
 
+| 2026-11-30 | 1 | `npx vitest run` | Pass — 8 files, 60/60 tests (dates/timezones, errors, forms, task-list logic, auth schemas, routes with a fake Supabase client) |
+| 2026-11-30 | 1 | `npx supabase test db` (pgTAP) | **Not run** — Docker Desktop installed but not started |
+| 2026-11-30 | 1 | `npm run test:e2e` | **Not run** — shell tests predate sign-in and need rework against the local stack |
+
+| 2026-11-30 | 1 | `npx supabase start` | All 5 migrations applied cleanly |
+| 2026-11-30 | 1 | `npx supabase test db` | **Pass — 77/77** (`supabase/tests/phase1_hierarchy.test.sql`) |
+| 2026-11-30 | 1 | `npm run typecheck` with generated types + deliberate-mismatch probe | Pass; probe correctly failed, then removed |
+| 2026-11-30 | 1 | `npm run check` | Pass — typecheck, lint, format, 60/60 unit tests |
+| 2026-11-30 | 1 | `npm run test:e2e` (local stack; desktop Chromium, Pixel 7, iPhone 15 WebKit) | **Pass — 20 passed, 1 skipped** (mobile-only test on desktop) |
+| 2026-11-30 | 1 | Manual: register → confirm via Mailpit → signed in (375×812); Week view at 1280×800 | Works; layout OK |
+
 Not yet done: real-device testing (needs a deployed or LAN-served build; planned for Phase 2 timer checks and Phase 6).

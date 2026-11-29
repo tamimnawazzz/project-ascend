@@ -19,7 +19,12 @@ export function getSupabase(): SupabaseClient {
     envResult.env.VITE_SUPABASE_URL,
     envResult.env.VITE_SUPABASE_PUBLISHABLE_KEY,
     {
-      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: true,
+        flowType: 'pkce',
+      },
     },
   )
   return client

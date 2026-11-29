@@ -1,40 +1,6 @@
 import { ComingSoon } from '@/components/ComingSoon'
 import { routes } from '@/app/navigation'
 
-export function GoalsPage() {
-  return (
-    <ComingSoon
-      title="Goals"
-      description="Your long-term ambitions, broken into milestones and projects."
-      icon={routes.goals.icon}
-      phase={1}
-      features={[
-        'Create and track goals',
-        'Milestones',
-        'Focus-time targets',
-        'Progress vs time spent',
-      ]}
-    />
-  )
-}
-
-export function TasksPage() {
-  return (
-    <ComingSoon
-      title="Projects & Tasks"
-      description="Everything you need to do, connected to what it’s for."
-      icon={routes.tasks.icon}
-      phase={1}
-      features={[
-        'Projects under goals',
-        'Tasks and subtasks',
-        'Recurring tasks',
-        'Daily and weekly planning',
-      ]}
-    />
-  )
-}
-
 export function FocusPage() {
   return (
     <ComingSoon

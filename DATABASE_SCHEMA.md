@@ -54,3 +54,16 @@
 - Progression (internal): `award_xp`, `level_for_xp`, `rank_for_xp`, `evaluate_achievements`, `evaluate_challenges`.
 - Analytics: `analytics_daily_focus`, `analytics_breakdown` (by goal/project/task), `analytics_summary` (totals, records, comparison), `analytics_heatmap`.
 - Account: `export_my_data`, `delete_my_account` (Edge Function using service role to remove the auth user after DB cascade).
+
+## Phase 1 implementation notes (2026-11-30)
+
+Written in `supabase/migrations/20261130000100…000500`. Differences from the design table above:
+
+- **No `archived_at` columns.** Archiving is a status value (`archived`) on goals, projects and tasks.
+- **`rate_limits` lives in a `private` schema**, with all internal helpers (`private.award_xp`, `private.assert_owned`, …). The API cannot see that schema, so these functions cannot be called directly.
+- **`user_progression` holds only `total_xp` for now.** Level, rank, streaks and lifetime focus are added in Phases 2–4.
+- **`xp_rules` is a config table** (event type → XP); `rank_tiers` arrives in Phase 4.
+- **Delete behaviour:** goal deleted → projects/tasks keep existing, goal link cleared; project deleted → tasks move to the inbox; task deleted → subtasks, schedule and occurrences deleted; account deleted → everything cascades from `auth.users`.
+- **RPC-only fields:** task completion (`status = completed`, `completed_at`), milestone `completed_at`, occurrence rows and the schedule generation cursor can only change inside server functions. Triggers enforce this using a transaction flag that each RPC sets and clears.
+- **"Planned task" XP rule:** a top-level task earns `task_completed` XP once if it had a planned date, a due date, or was moved out of the inbox. Subtasks and plain inbox captures earn nothing. Each recurring occurrence earns once.
+- **Account deletion** runs `delete from auth.users` inside a SECURITY DEFINER function. If the hosted project refuses this, the fallback is an Edge Function using the service role — to be confirmed when the tests run.
