@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { AppError, toAppError, unwrap } from './errors'
+import { AppError, authErrorText, toAppError, unwrap } from './errors'
 
 describe('toAppError', () => {
   it('maps permission errors', () => {
@@ -27,5 +27,20 @@ describe('unwrap', () => {
     expect(() => unwrap({ data: null, error: { code: '23505', message: 'dup' } })).toThrow(
       'That already exists.',
     )
+  })
+})
+
+describe('authErrorText', () => {
+  it('turns network failures into a readable message', () => {
+    expect(authErrorText({ name: 'AuthRetryableFetchError', message: 'Failed to fetch' })).toMatch(
+      /Can’t reach the server/,
+    )
+    expect(authErrorText({ message: 'Load failed' })).toMatch(/Can’t reach the server/) // Safari
+  })
+  it('keeps other messages', () => {
+    expect(authErrorText({ message: 'Email rate limit exceeded', status: 429 })).toMatch(
+      /Too many attempts/,
+    )
+    expect(authErrorText({ message: 'Something specific' })).toBe('Something specific')
   })
 })

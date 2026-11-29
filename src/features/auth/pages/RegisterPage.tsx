@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Field } from '@/components/form/Field'
 import { getSupabase } from '@/lib/supabase'
+import { authErrorText } from '@/lib/errors'
 import { deviceTimezone } from '@/lib/dates'
 import { AuthLayout } from '../AuthLayout'
 import { registerSchema, type RegisterValues } from '../schemas'
@@ -33,7 +34,9 @@ export function RegisterPage() {
     })
     if (error) {
       console.warn('[auth] sign-up failed', error.code, error.message)
-      setFormError(error.code === 'weak_password' ? 'That password is too weak.' : error.message)
+      setFormError(
+        error.code === 'weak_password' ? 'That password is too weak.' : authErrorText(error),
+      )
       return
     }
     // Supabase returns success for existing emails too (to avoid revealing who has an account).

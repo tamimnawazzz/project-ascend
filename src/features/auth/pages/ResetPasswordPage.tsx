@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input'
 import { Field } from '@/components/form/Field'
 import { FullPageSpinner } from '@/components/FullPageSpinner'
 import { getSupabase } from '@/lib/supabase'
+import { authErrorText } from '@/lib/errors'
 import { AuthLayout } from '../AuthLayout'
 import { useAuth } from '../context'
 import { resetSchema, type ResetValues } from '../schemas'
@@ -45,7 +46,9 @@ export function ResetPasswordPage() {
     if (error) {
       console.warn('[auth] password update failed', error.code, error.message)
       setFormError(
-        error.code === 'same_password' ? 'Choose a password you haven’t used.' : error.message,
+        error.code === 'same_password'
+          ? 'Choose a password you haven’t used.'
+          : authErrorText(error),
       )
       return
     }

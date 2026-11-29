@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Field } from '@/components/form/Field'
 import { getSupabase } from '@/lib/supabase'
+import { authErrorText } from '@/lib/errors'
 import { AuthLayout } from '../AuthLayout'
 import { loginSchema, safeRedirectPath, type LoginValues } from '../schemas'
 
@@ -33,7 +34,7 @@ export function LoginPage() {
       } else if (error.code === 'invalid_credentials') {
         setFormError('Email or password is incorrect.')
       } else {
-        setFormError(error.message)
+        setFormError(authErrorText(error))
       }
       return
     }
@@ -47,7 +48,7 @@ export function LoginPage() {
       email: unconfirmedEmail,
       options: { emailRedirectTo: `${window.location.origin}/` },
     })
-    if (error) toast.error(error.message)
+    if (error) toast.error(authErrorText(error))
     else toast.success('Verification email sent.')
   }
 

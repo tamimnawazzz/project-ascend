@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 import { getSupabase } from '@/lib/supabase'
 import { toAppError, unwrap, unwrapMaybe } from '@/lib/errors'
+import { uuidv4 } from '@/lib/uuid'
 import type { DateKey } from '@/lib/dates'
 import { clockOffsetMs, type FocusMode, type FocusSession, type FocusState } from './domain'
 
@@ -231,7 +232,7 @@ export function useFocusAction() {
 
 /** Runs a focus action with a fresh request id. */
 export function newRequestId(): string {
-  return crypto.randomUUID()
+  return uuidv4()
 }
 
 // ---------------------------------------------------------------------------

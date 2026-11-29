@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Field } from '@/components/form/Field'
 import { getSupabase } from '@/lib/supabase'
+import { authErrorText } from '@/lib/errors'
 import { AuthLayout } from '../AuthLayout'
 import { forgotSchema, type ForgotValues } from '../schemas'
 
@@ -25,7 +26,7 @@ export function ForgotPasswordPage() {
     })
     if (error) {
       console.warn('[auth] reset request failed', error.code, error.message)
-      setFormError(error.message)
+      setFormError(authErrorText(error))
       return
     }
     setSent(true)

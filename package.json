@@ -20,7 +20,8 @@
     "check": "npm run typecheck && npm run lint && npm run format:check && npm run test",
     "db:types": "supabase gen types typescript --local > src/lib/database.types.ts",
     "db:test": "supabase test db",
-    "db:reset": "supabase db reset"
+    "db:reset": "supabase db reset",
+    "dev:lan": "vite --host 0.0.0.0 --port 5174 --mode lan"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.9",

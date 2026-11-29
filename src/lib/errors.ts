@@ -61,3 +61,15 @@ export function unwrapMaybe<T>(result: { data: T | null; error: unknown }): T | 
   if (result.error) throw toAppError(result.error)
   return result.data
 }
+
+/** Readable message for a Supabase Auth error (network failures included). */
+export function authErrorText(error: { message: string; name?: string; status?: number }): string {
+  if (
+    error.name === 'AuthRetryableFetchError' ||
+    /failed to fetch|network|load failed/i.test(error.message)
+  ) {
+    return 'Can’t reach the server. Check your connection and try again.'
+  }
+  if (error.status === 429) return 'Too many attempts. Please wait a minute and try again.'
+  return error.message
+}
