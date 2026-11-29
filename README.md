@@ -4,7 +4,7 @@
 
 A mobile-first productivity and progression PWA: goals → projects → tasks → focus sessions → analytics → XP.
 
-**Current status:** Phases 0–2 done and verified on the local database: accounts, goals, projects, tasks with recurrence and planning, and the focus timer (stopwatch and Pomodoro, recovery, multi-tab, XP). Real-phone testing of the timer is pending. Next: Phase 3 (dashboard and analytics).
+**Current status:** Phases 0–2 done and verified on the local database: accounts, goals, projects, tasks with recurrence and planning, and the focus timer (stopwatch and Pomodoro, recovery, multi-tab, XP). Phone-tested over the home network. Next: Phase 3 (dashboard and analytics).
 
 ## Documents
 
@@ -47,10 +47,19 @@ npm run dev                              # http://localhost:5173
 - Never put the secret/service-role key in any `VITE_` variable — the app refuses `sb_secret_` keys.
 - No hosted Supabase project is connected yet; that needs the product owner's approval.
 
+## Testing on your phone
+
+1. Create `.env.lan.local` (see `.env.example`) with `http://<this PC's LAN IP>:54321` as the URL.
+2. Allow inbound TCP 5174 and 54321 from your local network in Windows Firewall (admin PowerShell):
+   `New-NetFirewallRule -DisplayName "Ascend dev - phone testing" -Direction Inbound -Protocol TCP -LocalPort 5174,54321 -RemoteAddress LocalSubnet -Action Allow`
+3. Run `npm run dev:lan` and open `http://<LAN IP>:5174` on the phone (same network).
+4. Sign in with an account created on the PC (see `e2e/TEST_ACCOUNTS.md`); sign-up confirmation links point at the PC and won't open on the phone.
+
 ## Scripts
 
 | Command              | What it does                                                  |
 | -------------------- | ------------------------------------------------------------- |
+| `npm run dev:lan`    | Dev server reachable from your phone (port 5174)              |
 | `npm run dev`        | Start the dev server                                          |
 | `npm run build`      | Type-check and build for production into `dist/`              |
 | `npm run preview`    | Serve the production build on port 4173                       |

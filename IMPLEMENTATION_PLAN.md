@@ -48,7 +48,7 @@ Not yet verified (planned): real phone testing (Phase 2), hosted Supabase projec
 
 Known follow-up: shadcn's installer adds a stray `cn` package and wrong imports each time it runs — remove/fix after `npx shadcn add`.
 
-## Phase 2 — Focus timer _(complete, verified locally; real-phone test pending)_
+## Phase 2 — Focus timer _(complete — verified locally and on a real phone)_
 
 - [x] Migration `20261130000600_focus_timer.sql`: focus_preferences, focus_sessions, focus_segments, focus_events; partial unique index (one active session per user); one open segment per session; RLS (sessions/segments/events read-only to clients)
 - [x] RPCs: focus_get_active, focus_start, focus_pause, focus_resume, focus_start_break, focus_next_interval, focus_finish (with review), focus_discard, focus_set_context, focus_trim_session, focus_delete_session, focus_daily_totals
@@ -66,7 +66,7 @@ Known follow-up: shadcn's installer adds a stray `cn` package and wrong imports 
 - [x] Focus settings (intervals, daily target, review threshold, default mode)
 - [x] Stale/revoked sign-in detected on startup → clean sign-out (bug found during browser check)
 - [x] E2E: start → pause → resume → refresh → recover → mini timer → two tabs → finish → discard; Pomodoro auto-break + XP; offline pause retried once — all passing
-- [ ] Manual test on a real phone (screen lock, app switching, sleep) — needs the app reachable from the phone (LAN or deployed); see TESTING.md
+- [x] Real phone over the home network (`npm run dev:lan`): working; app switching confirmed by product owner. Fixed beforehand: `crypto.randomUUID` missing on plain-HTTP LAN addresses
 
 ## Phase 3 — Dashboard & analytics
 
