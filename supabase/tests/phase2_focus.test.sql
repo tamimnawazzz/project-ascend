@@ -199,7 +199,8 @@ select throws_ok($$select focus_delete_session(gen_random_uuid(), (select id fro
   'P0002', null, 'nothing active to delete here');
 select is((select total_xp from user_progression), (select sum(amount)::bigint from xp_transactions),
   'progression total equals the ledger sum');
-select is((select total_xp from user_progression), 30::bigint + 300 + 50, 'net XP: 30 + 300 + 50');
+select is((select sum(amount)::bigint from xp_transactions where event_type in ('focus_minute', 'focus_correction')),
+  30::bigint + 300 + 50, 'net focus XP: 30 + 300 + 50 (quest XP from Phase 4 counted separately)');
 select is((select lifetime_focus_seconds from user_progression), (select sum(total_focus_seconds)::bigint from focus_sessions),
   'lifetime focus equals the sum of remaining sessions');
 

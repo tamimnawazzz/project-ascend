@@ -64,4 +64,9 @@ Critical timer cases 1–13 above are covered by `supabase/tests/phase2_focus.te
 | 2026-11-30 | 3 | Palette validator (dataviz skill), light on #ffffff and dark on #13161d | Categorical: all checks pass; 3 light slots < 3:1 → legend + table view provided. A gray "previous period" colour failed the chroma check → replaced with categorical slot 2 |
 | 2026-11-30 | 3 | Manual (desktop 1280 + phone 375, dark mode) with sample data from `supabase/dev/seed_visual_check.sql` | Found and fixed: odd axis ticks, near-invisible "No goal" slice, ambiguous month labels ("Nov 25"), mislabelled "this week" on Home |
 
+| 2026-11-30 | 4 | `npx supabase test db` | First run: every XP award failed (`week_start_of(date, integer)` missing) — caught by the Phase 1 and 2 suites → fixed in migration 0801. Two test bugs fixed (Phase 2 net XP now excludes quest XP; one Phase 4 check could never fail). Final: **Pass — 244/244** |
+| 2026-11-30 | 4 | `npm run check` | Pass — **139/139** unit tests |
+| 2026-11-30 | 4 | `npm run test:e2e` | **33 passed, 1 flaky, 5 skipped.** The flaky test's first attempt failed in `browserContext.newPage` — the Playwright **WebKit** browser crashed on start. All crashes in this phase were WebKit on Windows (none in Chromium); local runs now use 2 workers and 1 retry, and retried passes are reported as "flaky". Real Safari/iPhone not yet tested. |
+| 2026-11-30 | 4 | Manual (desktop + 375 px) | Status and Habits layouts OK; found quest sections without accessible names (IDs with spaces) → fixed |
+
 Not yet done: real-device testing (needs a deployed or LAN-served build; planned for Phase 2 timer checks and Phase 6).

@@ -6,9 +6,12 @@ export default defineConfig({
   testDir: './e2e',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 2 : 0,
-  // Browsers run beside the Docker database stack; more workers exhaust memory on 8 GB machines.
-  workers: process.env.CI ? 2 : 3,
+  // One local retry absorbs Playwright-WebKit-on-Windows browser crashes; retried passes are
+  // still reported as "flaky" (never silently green). See TESTING.md.
+  retries: process.env.CI ? 2 : 1,
+  // Browsers run beside the Docker database stack; with ~3 GB free on a 16 GB machine, three
+  // WebKit workers crashed. Two is reliable.
+  workers: 2,
   reporter: process.env.CI ? 'github' : 'list',
   use: {
     baseURL: `http://localhost:${PORT}`,

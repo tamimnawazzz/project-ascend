@@ -165,6 +165,7 @@ export function useToggleTask() {
       if (xp > 0) toast.success(`Task done · +${xp} XP`)
       invalidateTaskData(qc)
       void qc.invalidateQueries({ queryKey: ['xp-total'] })
+      void qc.invalidateQueries({ queryKey: ['status'] })
     },
   })
 }

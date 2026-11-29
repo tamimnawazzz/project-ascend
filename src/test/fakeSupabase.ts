@@ -22,6 +22,50 @@ export const fakeProfile = {
 
 type Result = { data: unknown; error: null }
 
+/** Realistic empty results for RPCs whose shape the UI depends on. */
+const RPC_RESULTS: Record<string, unknown> = {
+  status_overview: {
+    total_xp: 0,
+    level: 1,
+    level_start_xp: 0,
+    next_level_xp: 100,
+    rank: { rank: 'E', min_xp: 0, title: 'Initiate', sort_order: 1 },
+    next_rank: { rank: 'D', min_xp: 1000, title: 'Apprentice', sort_order: 2 },
+    lifetime_focus_seconds: 0,
+    challenges: [],
+    achievements: [],
+    recent_xp: [],
+    week_start: '2026-11-30',
+    today: '2026-11-30',
+  },
+  focus_get_active: {
+    applied: true,
+    server_now: '2026-11-30T10:00:00Z',
+    session: null,
+    segments: [],
+  },
+  analytics_series: [],
+  analytics_breakdown: [],
+  analytics_summary: {
+    total_seconds: 0,
+    sessions: 0,
+    active_days: 0,
+    best_day: null,
+    longest_session_seconds: 0,
+  },
+  analytics_records: {
+    total_seconds: 0,
+    total_sessions: 0,
+    first_day: null,
+    active_days: 0,
+    best_day: null,
+    longest_session: null,
+    current_streak: 0,
+    longest_streak: 0,
+  },
+  focus_daily_totals: [],
+}
+
 function query(table: string) {
   let single = false
   const result = (): Result => {
@@ -65,6 +109,8 @@ export function createFakeSupabase(signedIn: boolean, revoked = false) {
       signOut: vi.fn().mockResolvedValue({ error: null }),
     },
     from: vi.fn((table: string) => query(table)),
-    rpc: vi.fn().mockResolvedValue({ data: 0, error: null }),
+    rpc: vi.fn((fn: string) =>
+      Promise.resolve({ data: fn in RPC_RESULTS ? RPC_RESULTS[fn] : 0, error: null }),
+    ),
   }
 }

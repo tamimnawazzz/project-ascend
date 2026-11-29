@@ -68,7 +68,16 @@ test.describe('signed in', () => {
     // Compare with the DEVICE width: on Android Chrome an over-wide page silently widens the
     // layout viewport (zooming out), so scrollWidth vs clientWidth alone cannot catch it.
     const deviceWidth = page.viewportSize()!.width
-    for (const path of ['/', '/goals', '/tasks?view=week', '/focus', '/analytics', '/settings']) {
+    for (const path of [
+      '/',
+      '/goals',
+      '/tasks?view=week',
+      '/focus',
+      '/analytics',
+      '/habits',
+      '/status',
+      '/settings',
+    ]) {
       await page.goto(path)
       await expect(page.getByRole('heading', { level: 1 })).toBeAttached()
       await page.waitForTimeout(800) // let charts lay out

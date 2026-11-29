@@ -93,11 +93,15 @@ export const appRoutes: RouteObject[] = [
               },
               {
                 path: 'habits',
-                lazy: async () => ({ Component: (await placeholders()).HabitsPage }),
+                lazy: async () => ({
+                  Component: (await import('@/features/habits/HabitsPage')).HabitsPage,
+                }),
               },
               {
                 path: 'status',
-                lazy: async () => ({ Component: (await placeholders()).StatusPage }),
+                lazy: async () => ({
+                  Component: (await import('@/features/status/StatusPage')).StatusPage,
+                }),
               },
               {
                 path: 'settings',

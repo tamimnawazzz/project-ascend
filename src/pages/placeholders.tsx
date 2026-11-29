@@ -1,40 +1,6 @@
 import { ComingSoon } from '@/components/ComingSoon'
 import { routes } from '@/app/navigation'
 
-export function StatusPage() {
-  return (
-    <ComingSoon
-      title="Status"
-      description="Your level, rank and achievements."
-      icon={routes.status.icon}
-      phase={4}
-      features={[
-        'Level and rank',
-        'XP ledger',
-        'Daily quests and weekly challenges',
-        'Streaks and achievements',
-      ]}
-    />
-  )
-}
-
-export function HabitsPage() {
-  return (
-    <ComingSoon
-      title="Habits"
-      description="Small things, done consistently."
-      icon={routes.habits.icon}
-      phase={4}
-      features={[
-        'Daily or selected-weekday habits',
-        'Streaks',
-        'Completion history',
-        'Optional goal links',
-      ]}
-    />
-  )
-}
-
 export function CalendarPage() {
   return (
     <ComingSoon

@@ -23,7 +23,35 @@ export type Database = {
           }
         },"public": {
           Tables: {
-            "focus_events": {
+            "achievements": {
+                  Row: {
+                    "code": string,"description": string,"icon": string,"metric": string,"sort_order": number,"threshold": number,"title": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "code": string,"description": string,"icon": string,"metric": string,"sort_order"?: number,"threshold": number,"title": string
+                  }
+                  Update: {
+                    "code"?: string,"description"?: string,"icon"?: string,"metric"?: string,"sort_order"?: number,"threshold"?: number,"title"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"daily_challenges": {
+                  Row: {
+                    "active": boolean,"code": string,"description": string,"metric": string,"period": string,"sort_order": number,"target": number,"title": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "active"?: boolean,"code": string,"description": string,"metric": string,"period": string,"sort_order"?: number,"target": number,"title": string
+                  }
+                  Update: {
+                    "active"?: boolean,"code"?: string,"description"?: string,"metric"?: string,"period"?: string,"sort_order"?: number,"target"?: number,"title"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"focus_events": {
                   Row: {
                     "id": string,"occurred_at": string,"payload": NonNullable<Json>,"request_id": string,"session_id": string | null,"type": string,"user_id": string
                   }
@@ -163,6 +191,46 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"habit_logs": {
+                  Row: {
+                    "completed_at": string,"habit_id": string,"id": string,"log_date": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "completed_at"?: string,"habit_id": string,"id"?: string,"log_date": string,"user_id": string
+                  }
+                  Update: {
+                    "completed_at"?: string,"habit_id"?: string,"id"?: string,"log_date"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "habit_logs_habit_id_fkey"
+      columns: ["habit_id"]
+isOneToOne: false
+      referencedRelation: "habits"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"habits": {
+                  Row: {
+                    "created_at": string,"description": string | null,"goal_id": string | null,"id": string,"reminder_time": string | null,"schedule": string,"sort_order": number,"status": string,"title": string,"updated_at": string,"user_id": string,"weekdays": (number)[]
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"description"?: string | null,"goal_id"?: string | null,"id"?: string,"reminder_time"?: string | null,"schedule"?: string,"sort_order"?: number,"status"?: string,"title": string,"updated_at"?: string,"user_id"?: string,"weekdays"?: (number)[]
+                  }
+                  Update: {
+                    "created_at"?: string,"description"?: string | null,"goal_id"?: string | null,"id"?: string,"reminder_time"?: string | null,"schedule"?: string,"sort_order"?: number,"status"?: string,"title"?: string,"updated_at"?: string,"user_id"?: string,"weekdays"?: (number)[]
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "habits_goal_id_fkey"
+      columns: ["goal_id"]
+isOneToOne: false
+      referencedRelation: "goals"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"profiles": {
                   Row: {
                     "created_at": string,"display_name": string | null,"id": string,"onboarding_done": boolean,"timezone": string,"updated_at": string,"week_start": number
@@ -173,6 +241,20 @@ isOneToOne: false
                   }
                   Update: {
                     "created_at"?: string,"display_name"?: string | null,"id"?: string,"onboarding_done"?: boolean,"timezone"?: string,"updated_at"?: string,"week_start"?: number
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"progression_config": {
+                  Row: {
+                    "id": boolean,"level_base": number,"level_exponent": number,"streak_min_seconds": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: boolean,"level_base"?: number,"level_exponent"?: number,"streak_min_seconds"?: number
+                  }
+                  Update: {
+                    "id"?: boolean,"level_base"?: number,"level_exponent"?: number,"streak_min_seconds"?: number
                   }
                   Relationships: [
                     
@@ -196,6 +278,20 @@ isOneToOne: false
       referencedRelation: "goals"
       referencedColumns: ["id"]
     }
+                  ]
+                },"rank_tiers": {
+                  Row: {
+                    "min_xp": number,"rank": string,"sort_order": number,"title": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "min_xp": number,"rank": string,"sort_order": number,"title": string
+                  }
+                  Update: {
+                    "min_xp"?: number,"rank"?: string,"sort_order"?: number,"title"?: string
+                  }
+                  Relationships: [
+                    
                   ]
                 },"task_occurrences": {
                   Row: {
@@ -275,6 +371,46 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"user_achievements": {
+                  Row: {
+                    "achievement_code": string,"id": string,"unlocked_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "achievement_code": string,"id"?: string,"unlocked_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "achievement_code"?: string,"id"?: string,"unlocked_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "user_achievements_achievement_code_fkey"
+      columns: ["achievement_code"]
+isOneToOne: false
+      referencedRelation: "achievements"
+      referencedColumns: ["code"]
+    }
+                  ]
+                },"user_challenges": {
+                  Row: {
+                    "challenge_code": string,"completed_at": string | null,"id": string,"period_start": string,"progress": number,"target": number,"updated_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "challenge_code": string,"completed_at"?: string | null,"id"?: string,"period_start": string,"progress"?: number,"target": number,"updated_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "challenge_code"?: string,"completed_at"?: string | null,"id"?: string,"period_start"?: string,"progress"?: number,"target"?: number,"updated_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "user_challenges_challenge_code_fkey"
+      columns: ["challenge_code"]
+isOneToOne: false
+      referencedRelation: "daily_challenges"
+      referencedColumns: ["code"]
+    }
+                  ]
                 },"user_progression": {
                   Row: {
                     "lifetime_focus_seconds": number,"total_xp": number,"updated_at": string,"user_id": string
@@ -345,6 +481,9 @@ isOneToOne: false
 "analytics_summary":
 { Args: { "p_assignment"?: string,"p_from": string,"p_goal_id"?: string,"p_project_id"?: string,"p_task_id"?: string,"p_to": string }; Returns: Json
                            },
+"complete_habit":
+{ Args: { "p_date"?: string,"p_habit_id": string }; Returns: Json
+                           },
 "complete_milestone":
 { Args: { "p_milestone_id": string }; Returns: Json
                            },
@@ -398,6 +537,14 @@ isOneToOne: false
 "generate_occurrences":
 { Args: { "p_until"?: string }; Returns: number
                            },
+"level_for_xp":
+{ Args: { "p_xp": number }; Returns: {
+              "level": number,"level_start_xp": number,"next_level_xp": number
+            }[]
+                           },
+"rank_for_xp":
+{ Args: { "p_xp": number }; Returns: string
+                           },
 "reopen_milestone":
 { Args: { "p_milestone_id": string }; Returns: undefined
                            },
@@ -406,6 +553,12 @@ isOneToOne: false
                            },
 "skip_occurrence":
 { Args: { "p_occurrence_id": string }; Returns: undefined
+                           },
+"status_overview":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"uncomplete_habit":
+{ Args: { "p_date"?: string,"p_habit_id": string }; Returns: undefined
                            },
 "user_today":
 { Args: Record<PropertyKey, never>; Returns: string

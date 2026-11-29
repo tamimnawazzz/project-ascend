@@ -6,6 +6,13 @@ All notable changes to Project Ascend. Format based on Keep a Changelog.
 
 ### Added
 
+- 2026-11-30 — Phase 4 progression & habits (verified locally: 244 pgTAP, 139 unit, 33 E2E): computed levels (100 × level^1.5) and ranks E–S from central config, daily quests and weekly challenges, 18 achievements, Status screen, habits with streaks and check-ins.
+
+### Fixed
+
+- 2026-11-30 — Progress evaluation called a missing (date, integer) function, breaking all XP awards (migration 0801; never released).
+- 2026-11-30 — Status quest sections had no accessible name (heading IDs contained spaces).
+
 - 2026-11-30 — Phase 3 dashboard & analytics (verified locally: 193 pgTAP, 103 unit, 31 E2E): database-side analytics (series, breakdowns, summaries, records, streaks) split at local midnight; Analytics page with 10 views, 8 date presets, scope filters, previous-period comparison and table views; Home dashboard; focus stats on goal and project pages.
 
 ### Fixed

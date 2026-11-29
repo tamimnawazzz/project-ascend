@@ -221,6 +221,7 @@ export function useFocusAction() {
       void qc.invalidateQueries({ queryKey: ['focus', 'daily'] })
       void qc.invalidateQueries({ queryKey: focusKeys.history })
       void qc.invalidateQueries({ queryKey: ['xp-total'] })
+      void qc.invalidateQueries({ queryKey: ['status'] })
       broadcast()
     },
     onError: () => {
@@ -280,6 +281,7 @@ export function useTrimSession() {
       toast.success(s.xp_removed ? `Session shortened · −${s.xp_removed} XP` : 'Session shortened')
       void qc.invalidateQueries({ queryKey: focusKeys.all })
       void qc.invalidateQueries({ queryKey: ['xp-total'] })
+      void qc.invalidateQueries({ queryKey: ['status'] })
       broadcast()
     },
   })
@@ -299,6 +301,7 @@ export function useDeleteSession() {
       toast.success(r.xp_removed ? `Session deleted · −${r.xp_removed} XP` : 'Session deleted')
       void qc.invalidateQueries({ queryKey: focusKeys.all })
       void qc.invalidateQueries({ queryKey: ['xp-total'] })
+      void qc.invalidateQueries({ queryKey: ['status'] })
       broadcast()
     },
   })

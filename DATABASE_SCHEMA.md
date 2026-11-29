@@ -88,3 +88,13 @@ Written in `supabase/migrations/20261130000100…000500`. Differences from the d
 - History is bucketed with the **current** profile timezone; changing timezone re-buckets past days.
 - A day counts towards a streak with at least 1 minute of focus. Today without focus does not break a streak that ran until yesterday.
 - New index `focus_segments (user_id, ended_at)` for range queries.
+
+## Phase 4 implementation notes (2026-11-30)
+
+`…0800_progression_habits.sql`, `…0801_week_start_overload.sql`:
+
+- **Level and rank are computed** from `user_progression.total_xp` by `level_for_xp` / `rank_for_xp`, using `progression_config` and `rank_tiers` — no stored level column that could drift.
+- **habits** / **habit_logs** (`unique (habit_id, log_date)`); logs are written only by `complete_habit` (today or yesterday, scheduled days, active habits). Undoing a check-in keeps the XP; checking in again grants none.
+- **daily_challenges** is the catalogue for both daily quests and weekly challenges (`period`). **user_challenges** stores progress per period; completion awards XP once (`challenge:<code>:<period_start>`). Progress is not reduced if sessions are later deleted, and earned challenge XP is kept.
+- **achievements** / **user_achievements**: unlocked once, no XP (the brief defines no achievement XP).
+- Evaluation runs in a trigger on `user_progression` (after any XP or lifetime-focus change), guarded by `pg_trigger_depth()`, and in `status_overview()`.

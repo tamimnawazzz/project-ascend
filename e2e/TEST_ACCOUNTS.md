@@ -12,7 +12,7 @@ Browser tests create their own throwaway accounts (`*@e2e.test`) on each run.
 
 The manual-test account can be given ~6 weeks of sample focus history for reviewing charts:
 `docker exec -i supabase_db_project-ascend psql -U postgres -d postgres < supabase/dev/seed_visual_check.sql`
-(local only; safe to re-run).
+(local only; safe to re-run). The sample sessions are inserted directly, so they carry **no XP** — XP only comes from real actions in the app.
 
 To create another verified local account: sign up at http://localhost:5173/register on the PC and
 open the confirmation email in the local inbox at http://127.0.0.1:54324.

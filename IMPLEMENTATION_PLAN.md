@@ -80,14 +80,17 @@ Known follow-up: shadcn's installer adds a stray `cn` package and wrong imports 
 - [x] E2E: focus → analytics (total, goal/project/task, goal filter, unassigned filter, table view) → goal-specific time → home — passing on all 3 browser projects
 - [x] Fixed during the phase: reversed date range silently accepted; pages wider than the phone on Analytics (Android zoomed out); controls hidden under the sticky mobile header; Pomodoro live total over-counting after a pause; flawed overflow test replaced
 
-## Phase 4 — RPG & habits
+## Phase 4 — RPG & habits _(complete, verified locally)_
 
-- [ ] xp_rules, rank_tiers, achievements, challenges catalogue migrations
-- [ ] Level/rank functions (SQL + TS, shared fixtures)
-- [ ] Achievements & daily/weekly challenge evaluation
-- [ ] Status screen (immersive RPG styling)
-- [ ] Habits CRUD, schedule, `complete_habit`, streaks, stats
-- [ ] Tests: XP idempotency, level thresholds, rank boundaries, streak edge cases
+- [x] Migrations `…0800_progression_habits.sql` (+ `…0801` fix): progression_config (level base 100, exponent 1.5, streak minimum), rank_tiers (E–S), `level_for_xp` / `rank_for_xp` (computed, never stored)
+- [x] Habits + habit_logs (one log per habit per day), RLS, goal ownership; `complete_habit` (today or yesterday, scheduled days only, 5 XP once) / `uncomplete_habit`
+- [x] Daily quests and weekly challenges catalogue + user_challenges; achievements catalogue (18) + user_achievements; evaluated by trigger on every progression change and by `status_overview()`; awards once per period via event keys
+- [x] pgTAP: 51 progression/habit tests (244 total) — level and rank fixtures, config changes, habit rules, quests/challenges, achievements once, client cannot write, isolation
+- [x] TypeScript mirrors: `levelInfo`/`rankFor` (same fixtures as SQL), habit streaks over scheduled days, completion rate, 7-day history — 36 unit tests
+- [x] Habits page: check in today, last 7 days (tap today/yesterday), streak, best, 30-day rate, edit/archive/delete
+- [x] Status screen: rank crest + level climb (the one immersive surface), lifetime focus, streak, achievements count, today's quests, weekly challenges, achievement badges, recent XP
+- [x] E2E: habit check-in → +5 XP → quest +25 → achievement → Status shows 30 XP; undo/redo grants no extra XP
+- [x] Fixed during the phase: integer/smallint mismatch broke every XP award (caught by Phase 1–2 tests); quest headings unlinked for screen readers
 
 ## Phase 5 — Calendar & notifications
 

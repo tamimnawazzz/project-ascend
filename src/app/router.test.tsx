@@ -74,8 +74,8 @@ describe('signed-in routes', () => {
   })
 
   it('shows unbuilt sections as clearly labelled, with their phase', async () => {
-    renderAt('/status')
-    expect(await screen.findByText('Coming in Phase 4')).toBeInTheDocument()
+    renderAt('/calendar')
+    expect(await screen.findByText('Coming in Phase 5')).toBeInTheDocument()
   })
 
   it('shows a 404 for unknown paths', async () => {

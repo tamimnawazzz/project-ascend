@@ -133,6 +133,7 @@ export function useToggleMilestone() {
       if (xp > 0) toast.success(`Milestone reached · +${xp} XP`)
       void qc.invalidateQueries({ queryKey: goalKeys.allMilestones })
       void qc.invalidateQueries({ queryKey: ['xp-total'] })
+      void qc.invalidateQueries({ queryKey: ['status'] })
     },
   })
 }
