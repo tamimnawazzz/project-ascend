@@ -30,7 +30,7 @@ The app refuses to start if a `sb_secret_` key is put in a `VITE_` variable (`sr
 
 ## Steps
 
-1. **[approval] GitHub repository.** Create a private repository and push `main`. CI
+1. **Done (approved 2026-11-30): GitHub repository** `tamimnawazzz/project-ascend` (private). CI
    (`.github/workflows/ci.yml`) then runs automatically. It uses a throwaway local database
    inside the runner and needs no secrets.
 2. **[approval] Supabase project.** Create the project (choose a region near your users), then

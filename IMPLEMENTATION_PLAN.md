@@ -115,7 +115,7 @@ Known follow-up: shadcn's installer adds a stray `cn` package and wrong imports 
 - [x] Performance (bundle split; load measured under mobile throttling — Lighthouse itself not run, see TESTING.md)
 - [x] Accessibility audit (axe WCAG 2.1 AA on every screen + keyboard-only test) — screen reader spot check still to do on a real phone
 - [x] CI workflow written (lint, typecheck, unit, pgTAP, integration, E2E)
-- [ ] GitHub repository + first CI run — **needs your approval**
+- [x] Private GitHub repository (tamimnawazzz/project-ascend) + first CI run green
 - [x] Deployment config: `_headers` with CSP generated at build, runbook in DEPLOYMENT.md
 - [ ] Supabase hosted project, Cloudflare Pages and Worker deploy — **needs your approval**
 - [ ] Error reporting (free tier — choice requires approval)

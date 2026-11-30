@@ -83,6 +83,8 @@ Critical timer cases 1–13 above are covered by `supabase/tests/phase2_focus.te
 | 2026-11-30 | 6 | CI steps run locally: generated types vs schema, `npm audit --omit=dev` | Types match; **0** production vulnerabilities |
 | 2026-11-30 | 6 | `npm run test:e2e` (now under the production Content Security Policy) | First run: 6 failures from 2 tests. **Real bug**: the CSP blocked a small font the build inlines as a `data:` URL → allowed `data:` fonts. The other was a test matching "Focusing" inside the new screen-reader label → exact match. Re-run: **Pass — 51 passed, 12 skipped, 0 flaky** |
 
+| 2026-11-30 | 6 | **GitHub Actions CI**, first run on push to `main` (Ubuntu, fresh local Supabase stack) | **Pass, both jobs**: 158 unit (+2 skipped), 311/311 pgTAP, 2/2 integration, **51 E2E passed, 12 skipped, 0 flaky** (Linux WebKit ran without the Windows crashes). Warning about Node 20 actions → actions updated to current versions |
+
 Skipped by design in Phase 6: service-worker/offline and axe tests on Playwright WebKit (its service-worker support on Windows is unreliable; Chromium covers them); the keyboard test runs on desktop only. Still to do: screen-reader spot check and install/push/offline on real phones (needs the HTTPS deployment).
 
 Push notifications have **not** been received on a real device yet: phones need HTTPS (Phase 6); Chrome on the PC at localhost can be tried manually.
