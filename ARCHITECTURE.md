@@ -131,6 +131,19 @@ All timestamps are `timestamptz` (UTC). Per-day statistics use `analytics_daily_
 - Rate limiting: a small `rate_limits` table checked inside sensitive RPCs (focus start, export, account deletion); Supabase Auth's built-in limits for auth endpoints.
 - Secrets: `.env.local` (gitignored) holds only `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`; `src/lib/env.ts` rejects `sb_secret_` keys at startup. Service-role key and VAPID private key live only in Worker/Edge Function secrets.
 
+### 5.1 Phase 6 audit (2026-11-30)
+
+- Every `public` table has RLS on; `anon` has no table grants and cannot execute any function; every SECURITY DEFINER function sets `search_path = ''`; the `private` schema is not exposed to the API; all 32 API functions check the caller. Select-only by design: the 5 configuration catalogues (ranks, levels, quests, challenges, achievements).
+- Secrets scan of the repository and the built bundle: no keys (the only hit is a fake test string).
+- HTTP headers (`security-headers.ts`, written to `dist/_headers` and used by `vite preview` so E2E tests run under them): a strict Content Security Policy (scripts only from our own origin, network only to our Supabase project, no framing), `nosniff`, `X-Frame-Options: DENY`, a strict referrer policy, a Permissions-Policy that turns off camera/mic/location/payment, COOP, and HSTS in production. The theme script was moved out of `index.html` so no inline script is needed.
+- `npm audit`: **0** vulnerabilities in production dependencies (CI fails on any). 4 moderate ones remain in a build-only tool (`workbox-build` → `glob`/`minimatch`, used when generating the service worker on our machine); not shipped to users. The offered fix downgrades the PWA plugin, so it is accepted for now and rechecked each phase.
+
+### 5.2 Service worker
+
+- Precaches only the built app files, so the app opens offline; **no API responses or user data are cached**, so a shared or lost device never keeps a copy of anyone's data in the cache.
+- `registerType: 'prompt'`: a new version waits until the user taps "Reload", so a running focus session is never interrupted by an update.
+- Also handles Web Push and notification clicks (`src/sw.ts`).
+
 ## 6. Environments
 
 | Env        | Database                                                     | Frontend                |

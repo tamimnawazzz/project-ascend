@@ -39,7 +39,7 @@ test('focus time appears in analytics, filtered by goal, and on the goal page', 
   await page.getByText('Unit 3 lessons').click()
   await page.getByRole('link', { name: 'Focus' }).last().click()
   await page.getByRole('button', { name: 'Start' }).click()
-  await expect(page.getByText('Focusing')).toBeVisible()
+  await expect(page.getByText('Focusing', { exact: true })).toBeVisible()
   await page.waitForTimeout(4000)
   await page.getByRole('button', { name: 'Finish' }).click()
   await expect(page.getByText('Ready')).toBeVisible()

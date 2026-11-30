@@ -34,16 +34,16 @@ export function base64UrlToBytes(b64url: string): Uint8Array<ArrayBuffer> {
   return out
 }
 
+/** The service worker registered by the app (PwaStatus); waits until it is active. */
 async function registration(): Promise<ServiceWorkerRegistration> {
-  const existing = await navigator.serviceWorker.getRegistration('/')
-  return existing ?? navigator.serviceWorker.register('/sw.js', { scope: '/' })
+  return navigator.serviceWorker.ready
 }
 
 export async function getPushState(): Promise<PushState> {
   const reason = pushUnsupportedReason()
   if (reason) return { kind: 'unsupported', reason }
   if (Notification.permission === 'denied') return { kind: 'denied' }
-  const reg = await navigator.serviceWorker.getRegistration('/')
+  const reg = await navigator.serviceWorker.getRegistration()
   const sub = await reg?.pushManager.getSubscription()
   return sub ? { kind: 'on', endpoint: sub.endpoint } : { kind: 'off' }
 }
@@ -55,7 +55,6 @@ export async function enablePush(): Promise<PushState> {
   if (permission !== 'granted')
     return permission === 'denied' ? { kind: 'denied' } : { kind: 'off' }
   const reg = await registration()
-  await navigator.serviceWorker.ready
   const sub =
     (await reg.pushManager.getSubscription()) ??
     (await reg.pushManager.subscribe({
@@ -77,7 +76,7 @@ export async function enablePush(): Promise<PushState> {
 }
 
 export async function disablePush(): Promise<PushState> {
-  const reg = await navigator.serviceWorker.getRegistration('/')
+  const reg = await navigator.serviceWorker.getRegistration()
   const sub = await reg?.pushManager.getSubscription()
   if (sub) {
     unwrap(await getSupabase().rpc('delete_push_subscription', { p_endpoint: sub.endpoint }))

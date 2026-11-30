@@ -7,7 +7,7 @@ test('calendar: add, see and delete a personal event', async ({ page }) => {
   await registerAndConfirm(page, uniqueEmail('cal'))
 
   await page.goto('/calendar')
-  await expect(page.getByRole('grid', { name: 'Month' })).toBeVisible()
+  await expect(page.getByRole('region', { name: 'Month' })).toBeVisible()
 
   await page.getByRole('button', { name: 'New event' }).click()
   const dialog = page.getByRole('dialog')
@@ -17,7 +17,7 @@ test('calendar: add, see and delete a personal event', async ({ page }) => {
   await expect(dialog).toBeHidden()
 
   // Agenda lists it with its time and location
-  await page.getByRole('tab', { name: 'Agenda' }).click()
+  await page.getByRole('radio', { name: 'Agenda' }).click()
   const item = page.getByRole('button', { name: /Team sync/ })
   await expect(item).toBeVisible()
   await expect(item).toContainText('Room 4')
@@ -25,7 +25,7 @@ test('calendar: add, see and delete a personal event', async ({ page }) => {
 
   // Persists across reload; delete it
   await page.reload()
-  await page.getByRole('tab', { name: 'Agenda' }).click()
+  await page.getByRole('radio', { name: 'Agenda' }).click()
   await page.getByRole('button', { name: /Team sync/ }).click()
   await page.getByRole('dialog').getByRole('button', { name: 'Delete' }).click()
   await page.getByRole('alertdialog').getByRole('button', { name: 'Delete' }).click()

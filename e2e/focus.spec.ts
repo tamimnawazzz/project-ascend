@@ -27,9 +27,9 @@ test('timer survives pause, resume, refresh and syncs across tabs', async ({ pag
   await page.getByText('Deep work block').click()
   await page.getByRole('link', { name: 'Focus' }).last().click()
   await expect(page).toHaveURL(/\/focus\?task=/)
-  await expect(page.getByRole('button', { name: /Focusing on: Deep work block/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: /^Deep work block/ })).toBeVisible()
   await page.getByRole('button', { name: 'Start' }).click()
-  await expect(page.getByText('Focusing')).toBeVisible()
+  await expect(page.getByText('Focusing', { exact: true })).toBeVisible()
   await expect.poll(() => clockSeconds(page), { timeout: 10_000 }).toBeGreaterThanOrEqual(2)
 
   // Pause: the clock stops
@@ -41,15 +41,15 @@ test('timer survives pause, resume, refresh and syncs across tabs', async ({ pag
 
   // Resume: it continues from where it was
   await page.getByRole('button', { name: 'Resume' }).click()
-  await expect(page.getByText('Focusing')).toBeVisible()
+  await expect(page.getByText('Focusing', { exact: true })).toBeVisible()
   await expect.poll(() => clockSeconds(page)).toBeGreaterThan(paused)
 
   // Refresh: recovered from the database, not reset
   const beforeReload = await clockSeconds(page)
   await page.reload()
-  await expect(page.getByText('Focusing')).toBeVisible()
+  await expect(page.getByText('Focusing', { exact: true })).toBeVisible()
   expect(await clockSeconds(page)).toBeGreaterThanOrEqual(beforeReload)
-  await expect(page.getByRole('button', { name: /Focusing on: Deep work block/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: /^Deep work block/ })).toBeVisible()
 
   // Mini timer on other screens
   await page.goto('/goals')
@@ -58,14 +58,14 @@ test('timer survives pause, resume, refresh and syncs across tabs', async ({ pag
   // Second tab sees the same session; pausing there updates the first tab
   const tab2 = await context.newPage()
   await tab2.goto('/focus')
-  await expect(tab2.getByText('Focusing')).toBeVisible()
+  await expect(tab2.getByText('Focusing', { exact: true })).toBeVisible()
   await tab2.getByRole('button', { name: 'Pause' }).click()
   await expect(tab2.getByText('Paused', { exact: true })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Resume timer' })).toBeVisible({ timeout: 10_000 })
 
   // Pressing Resume in the first tab and Pause again in the second stays consistent
   await page.getByRole('button', { name: 'Resume timer' }).click()
-  await expect(tab2.getByText('Focusing')).toBeVisible({ timeout: 10_000 })
+  await expect(tab2.getByText('Focusing', { exact: true })).toBeVisible({ timeout: 10_000 })
 
   // Finish from the focus page; it appears in recent sessions
   await page.goto('/focus')
@@ -78,7 +78,7 @@ test('timer survives pause, resume, refresh and syncs across tabs', async ({ pag
 
   // Discard flow
   await page.getByRole('button', { name: 'Start' }).click()
-  await expect(page.getByText('Focusing')).toBeVisible()
+  await expect(page.getByText('Focusing', { exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'Discard session' }).click()
   await page.getByRole('alertdialog').getByRole('button', { name: 'Discard' }).click()
   await expect(page.getByText('Ready')).toBeVisible()
@@ -127,7 +127,7 @@ test('network drop: a pause pressed offline is retried and applied once', async 
   await registerAndConfirm(page, uniqueEmail('offline'))
   await page.goto('/focus')
   await page.getByRole('button', { name: 'Start' }).click()
-  await expect(page.getByText('Focusing')).toBeVisible()
+  await expect(page.getByText('Focusing', { exact: true })).toBeVisible()
 
   await context.setOffline(true)
   await page.getByRole('button', { name: 'Pause' }).click()
@@ -139,5 +139,5 @@ test('network drop: a pause pressed offline is retried and applied once', async 
   await expect(page.getByText('Paused', { exact: true })).toBeVisible()
   // Resume works normally afterwards (the replayed pause did not corrupt state)
   await page.getByRole('button', { name: 'Resume' }).click()
-  await expect(page.getByText('Focusing')).toBeVisible()
+  await expect(page.getByText('Focusing', { exact: true })).toBeVisible()
 })

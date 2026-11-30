@@ -6,6 +6,19 @@ All notable changes to Project Ascend. Format based on Keep a Changelog.
 
 ### Added
 
+- 2026-11-30 — Phase 6 production preparation: installable PWA (manifest, icons, offline app shell, update prompt, offline banner); Content Security Policy and security headers; accessibility checks (axe, WCAG 2.1 AA) on every screen plus a keyboard-only test; CI workflow; deployment runbook (not deployed).
+
+### Changed
+
+- 2026-11-30 — First page load is about half the size (gzipped JS 408 kB → about 190 kB): the dashboard and its chart load on demand, the settings check no longer uses Zod, and libraries ship as separately cached files.
+- 2026-11-30 — Filters such as Current / Completed / Archived are now radio groups (arrow keys move between options) instead of tabs without panels.
+
+### Fixed
+
+- 2026-11-30 — Light-theme focus colour failed contrast with white text (3.5:1 → 4.9:1).
+- 2026-11-30 — The focus page's context button had a spoken name that didn't match its visible text.
+- 2026-11-30 — The calendar month view misused grid roles, confusing screen readers.
+
 - 2026-11-30 — Phase 5 calendar & notifications (verified locally: 311 pgTAP, 156 unit, 2 integration, 40 E2E): calendar with month/week/day/agenda and personal events; reminder planning and delivery in the database; in-app notifications; notification settings and quiet hours; Web Push subscriptions and service worker; Cloudflare reminder Worker (not deployed).
 
 ### Fixed

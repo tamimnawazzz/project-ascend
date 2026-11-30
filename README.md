@@ -17,6 +17,7 @@ A mobile-first productivity and progression PWA: goals → projects → tasks �
 | [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) | Phase checklist                             |
 | [TESTING.md](TESTING.md)                         | Test strategy and real results log          |
 | [CHANGELOG.md](CHANGELOG.md)                     | Change history                              |
+| [DEPLOYMENT.md](DEPLOYMENT.md)                   | Deployment runbook (not yet carried out)    |
 
 ## Stack
 
@@ -61,6 +62,13 @@ npm run dev                              # http://localhost:5173
 - Push needs VAPID keys: `npm run vapid:generate` (public → `.env.local`, private → `workers/reminders/.dev.vars`, both gitignored). Restart `npm run dev` afterwards. Push works on HTTPS or `localhost` only.
 - Run the Worker in the real Workers runtime: `cd workers/reminders`, `npx wrangler dev --test-scheduled`, then open `http://127.0.0.1:8787/__scheduled` to run one tick. `.dev.vars` needs the local `SUPABASE_SERVICE_ROLE_KEY` (from `npx supabase status`).
 - Deploying the Worker to Cloudflare needs an account and the product owner's approval.
+
+## Installable app, CI and deployment
+
+- The production build is an installable PWA: manifest, icons, a service worker that caches the app shell (never your data), an "Update available" prompt and an offline banner. Try it with `npm run build && npm run preview`, then open http://localhost:4173.
+- `npm run icons` regenerates the icons from `public/favicon.svg`.
+- `.github/workflows/ci.yml` runs every check (types, lint, unit, pgTAP, Worker integration, E2E on three browsers) against a throwaway local database. It runs once the code is pushed to GitHub.
+- Nothing is deployed. [DEPLOYMENT.md](DEPLOYMENT.md) lists the steps, each waiting for approval.
 
 ## Scripts
 

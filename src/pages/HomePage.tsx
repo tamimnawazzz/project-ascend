@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { Link } from 'react-router'
 import { ArrowRight, CalendarCheck, Flame, Play, Sparkles, Target, Timer } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -14,8 +15,12 @@ import { formatClock, formatDuration } from '@/features/focus/domain'
 import { useFocusTimer } from '@/features/focus/useFocusTimer'
 import { useTodayFocus } from '@/features/focus/useTodayFocus'
 import { useBreakdown, useRecords, useSeries, NO_FILTERS } from '@/features/analytics/api'
-import { FocusBars } from '@/features/analytics/charts/charts'
 import { alignSeries } from '@/features/analytics/shape'
+
+// The chart library is large; load it after the rest of the dashboard has rendered.
+const FocusBars = lazy(async () => ({
+  default: (await import('@/features/analytics/charts/charts')).FocusBars,
+}))
 
 function greeting(hour: number): string {
   if (hour < 5) return 'Good night'
@@ -199,11 +204,13 @@ export function HomePage() {
           {week.isPending ? (
             <InlineSpinner />
           ) : (
-            <FocusBars
-              data={alignSeries(week.data ?? [], undefined, 'day')}
-              currentLabel="Focus per day"
-              height={180}
-            />
+            <Suspense fallback={<div style={{ height: 180 }} aria-hidden />}>
+              <FocusBars
+                data={alignSeries(week.data ?? [], undefined, 'day')}
+                currentLabel="Focus per day"
+                height={180}
+              />
+            </Suspense>
           )}
         </section>
       </div>

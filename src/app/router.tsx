@@ -1,7 +1,6 @@
 import { createBrowserRouter, type RouteObject } from 'react-router'
 import { AppShell } from './layout/AppShell'
 import { RouteError } from './RouteError'
-import { HomePage } from '@/pages/HomePage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 import { GuestOnly, RequireAuth } from '@/features/auth/RequireAuth'
 
@@ -46,7 +45,12 @@ export const appRoutes: RouteObject[] = [
           {
             element: <AppShell />,
             children: [
-              { index: true, element: <HomePage /> },
+              {
+                index: true,
+                lazy: async () => ({
+                  Component: (await import('@/pages/HomePage')).HomePage,
+                }),
+              },
               {
                 path: 'goals',
                 lazy: async () => ({

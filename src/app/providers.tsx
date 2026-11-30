@@ -5,6 +5,7 @@ import { Toaster } from '@/components/ui/sonner'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { AuthProvider } from '@/features/auth/AuthProvider'
 import { createQueryClient } from '@/lib/query-client'
+import { PwaStatus } from './PwaStatus'
 
 export function AppProviders({ children }: { children: React.ReactNode }) {
   const [queryClient] = useState(createQueryClient)
@@ -14,6 +15,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
         <AuthProvider>
           <TooltipProvider>
             {children}
+            <PwaStatus />
             <Toaster position="top-center" richColors closeButton />
           </TooltipProvider>
         </AuthProvider>

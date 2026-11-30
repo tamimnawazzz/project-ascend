@@ -29,7 +29,7 @@
   --destructive-foreground: oklch(0.99 0 0);
   --success: oklch(0.6 0.15 155);
   --warning: oklch(0.75 0.15 75);
-  --focus: oklch(0.6 0.12 185);
+  --focus: oklch(0.52 0.12 185); /* 4.9:1 with white text (WCAG AA) */
   --focus-foreground: oklch(0.99 0 0);
   --border: oklch(0.91 0.008 270);
   --input: oklch(0.91 0.008 270);

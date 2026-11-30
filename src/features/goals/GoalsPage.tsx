@@ -4,7 +4,7 @@ import { CalendarClock, Plus, Target } from 'lucide-react'
 import { PageHeader } from '@/components/PageHeader'
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Segmented } from '@/components/Segmented'
 import { PriorityBadge, StatusBadge } from '@/components/Badges'
 import { EmptyState, ErrorState } from '@/components/States'
 import { InlineSpinner } from '@/components/FullPageSpinner'
@@ -44,14 +44,18 @@ export function GoalsPage() {
         }
       />
 
-      <Tabs value={filter} onValueChange={(v) => setFilter(v as Filter)} className="mb-4">
-        <TabsList>
-          <TabsTrigger value="current">Current</TabsTrigger>
-          <TabsTrigger value="completed">Completed</TabsTrigger>
-          <TabsTrigger value="archived">Archived</TabsTrigger>
-          <TabsTrigger value="all">All</TabsTrigger>
-        </TabsList>
-      </Tabs>
+      <Segmented
+        label="Show goals"
+        className="mb-4"
+        value={filter}
+        onChange={setFilter}
+        options={[
+          { value: 'current', label: 'Current' },
+          { value: 'completed', label: 'Completed' },
+          { value: 'archived', label: 'Archived' },
+          { value: 'all', label: 'All' },
+        ]}
+      />
 
       {goals.isPending ? (
         <InlineSpinner label="Loading goals" />

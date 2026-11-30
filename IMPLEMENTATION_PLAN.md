@@ -110,11 +110,13 @@ Known follow-up: shadcn's installer adds a stray `cn` package and wrong imports 
 
 ## Phase 6 — Production preparation
 
-- [ ] PWA manifest, icons, install prompt, update prompt, offline shell
-- [ ] Security review (RLS audit, function grants, secrets scan, headers/CSP)
-- [ ] Performance (bundle split, query indexes, Lighthouse)
-- [ ] Accessibility audit (axe + keyboard + screen reader spot checks)
-- [ ] GitHub repo + CI (lint, typecheck, unit, pgTAP, E2E)
-- [ ] Cloudflare Pages deployment + production env config
+- [x] PWA manifest, icons, install (browser's own prompt), update prompt, offline shell
+- [x] Security review (RLS audit, function grants, secrets scan, headers/CSP, dependency audit)
+- [x] Performance (bundle split; load measured under mobile throttling — Lighthouse itself not run, see TESTING.md)
+- [x] Accessibility audit (axe WCAG 2.1 AA on every screen + keyboard-only test) — screen reader spot check still to do on a real phone
+- [x] CI workflow written (lint, typecheck, unit, pgTAP, integration, E2E)
+- [ ] GitHub repository + first CI run — **needs your approval**
+- [x] Deployment config: `_headers` with CSP generated at build, runbook in DEPLOYMENT.md
+- [ ] Supabase hosted project, Cloudflare Pages and Worker deploy — **needs your approval**
 - [ ] Error reporting (free tier — choice requires approval)
 - [ ] Real-device testing (Android + iOS)

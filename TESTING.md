@@ -76,6 +76,15 @@ Critical timer cases 1–13 above are covered by `supabase/tests/phase2_focus.te
 | 2026-11-30 | 5 | `npm run test:e2e` | **Pass — 40 passed, 5 skipped, 0 flaky** |
 | 2026-11-30 | 5 | Manual (1280 px + 375 px) | Month view crowded by repeated focus lines → one "Focus · total" per day; settings and bell OK; the in-app browser pane blocks notification permission (shown correctly) |
 
+| 2026-11-30 | 6 | `npx playwright test e2e/a11y.spec.ts` (axe, WCAG 2.1 A/AA, every screen, dark mode, a dialog) | First run found 4 real issues: light focus colour contrast 3.5:1, a button whose spoken name didn't match its text, tabs without panels, grid roles misused in the month view → all fixed. Then **Pass**. Keyboard-only test (skip link → start/pause timer → arrow keys in filters): **Pass** |
+| 2026-11-30 | 6 | Bundle analysis (`vite build`, source maps) | Chart library was in the first page load → dashboard and chart load on demand; Zod dropped from start-up; libraries split for caching. First-load JS **1,401 kB → ~650 kB** (gzip 408 → ~193 kB); no chunk-size warnings |
+| 2026-11-30 | 6 | Load under mobile throttling (Pixel 7, 150 ms RTT, 1.6 Mbps, CPU ×4), production preview | /login and /register: **first paint ≈ 2.5 s, layout shift 0, ≈ 295 KB transferred**. Lighthouse itself was **not run** (downloading it was blocked in this session); this measures the same core metrics with the installed Chromium |
+| 2026-11-30 | 6 | `npm run check` · `npx supabase test db` · `npm run test:integration` | Pass — **160** unit tests (158 + 2 skipped by design), **311/311** pgTAP, **2/2** integration |
+| 2026-11-30 | 6 | CI steps run locally: generated types vs schema, `npm audit --omit=dev` | Types match; **0** production vulnerabilities |
+| 2026-11-30 | 6 | `npm run test:e2e` (now under the production Content Security Policy) | First run: 6 failures from 2 tests. **Real bug**: the CSP blocked a small font the build inlines as a `data:` URL → allowed `data:` fonts. The other was a test matching "Focusing" inside the new screen-reader label → exact match. Re-run: **Pass — 51 passed, 12 skipped, 0 flaky** |
+
+Skipped by design in Phase 6: service-worker/offline and axe tests on Playwright WebKit (its service-worker support on Windows is unreliable; Chromium covers them); the keyboard test runs on desktop only. Still to do: screen-reader spot check and install/push/offline on real phones (needs the HTTPS deployment).
+
 Push notifications have **not** been received on a real device yet: phones need HTTPS (Phase 6); Chrome on the PC at localhost can be tried manually.
 
 Not yet done: real-device testing (needs a deployed or LAN-served build; planned for Phase 2 timer checks and Phase 6).

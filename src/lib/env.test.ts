@@ -35,3 +35,18 @@ describe('parseEnv', () => {
     expect(result.ok).toBe(false)
   })
 })
+
+describe('parseEnv VAPID key', () => {
+  const base = {
+    VITE_SUPABASE_URL: 'http://127.0.0.1:54321',
+    VITE_SUPABASE_PUBLISHABLE_KEY: validKey,
+  }
+  it('accepts a base64url public key and passes it through', () => {
+    const key = 'B' + 'a'.repeat(86)
+    const result = parseEnv({ ...base, VITE_VAPID_PUBLIC_KEY: key })
+    expect(result.ok && result.env.VITE_VAPID_PUBLIC_KEY).toBe(key)
+  })
+  it('rejects a malformed key', () => {
+    expect(parseEnv({ ...base, VITE_VAPID_PUBLIC_KEY: 'not a key' }).ok).toBe(false)
+  })
+})

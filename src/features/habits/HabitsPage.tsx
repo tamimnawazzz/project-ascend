@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Check, Flame, Plus, Sprout } from 'lucide-react'
 import { PageHeader } from '@/components/PageHeader'
 import { Button } from '@/components/ui/button'
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Segmented } from '@/components/Segmented'
 import { EmptyState, ErrorState } from '@/components/States'
 import { InlineSpinner } from '@/components/FullPageSpinner'
 import { ItemActions } from '@/components/ItemActions'
@@ -69,12 +69,16 @@ export function HabitsPage() {
           </Button>
         }
       />
-      <Tabs value={show} onValueChange={(v) => setShow(v as typeof show)} className="mb-4">
-        <TabsList>
-          <TabsTrigger value="active">Active</TabsTrigger>
-          <TabsTrigger value="archived">Archived</TabsTrigger>
-        </TabsList>
-      </Tabs>
+      <Segmented
+        label="Show habits"
+        className="mb-4"
+        value={show}
+        onChange={setShow}
+        options={[
+          { value: 'active', label: 'Active' },
+          { value: 'archived', label: 'Archived' },
+        ]}
+      />
 
       {list.length === 0 ? (
         <EmptyState

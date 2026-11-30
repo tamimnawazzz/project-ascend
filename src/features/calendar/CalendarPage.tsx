@@ -14,7 +14,7 @@ import {
 } from 'lucide-react'
 import { PageHeader } from '@/components/PageHeader'
 import { Button } from '@/components/ui/button'
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Segmented } from '@/components/Segmented'
 import { InlineSpinner } from '@/components/FullPageSpinner'
 import {
   addDays,
@@ -163,14 +163,17 @@ export function CalendarPage() {
         }
       />
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <Tabs value={view} onValueChange={(v) => setView(v as View)}>
-          <TabsList>
-            <TabsTrigger value="month">Month</TabsTrigger>
-            <TabsTrigger value="week">Week</TabsTrigger>
-            <TabsTrigger value="day">Day</TabsTrigger>
-            <TabsTrigger value="agenda">Agenda</TabsTrigger>
-          </TabsList>
-        </Tabs>
+        <Segmented
+          label="Calendar view"
+          value={view}
+          onChange={setView}
+          options={[
+            { value: 'month', label: 'Month' },
+            { value: 'week', label: 'Week' },
+            { value: 'day', label: 'Day' },
+            { value: 'agenda', label: 'Agenda' },
+          ]}
+        />
         <div className="flex items-center gap-1">
           <Button variant="outline" size="icon" aria-label="Previous" onClick={() => step(-1)}>
             <ChevronLeft aria-hidden />
@@ -361,13 +364,13 @@ function MonthView({
   const days = monthGrid(anchor, weekStart)
   const month = anchor.slice(0, 7)
   return (
-    <div role="grid" aria-label="Month" className="overflow-hidden rounded-xl border bg-card">
+    <section aria-label="Month" className="overflow-hidden rounded-xl border bg-card">
       <div
-        role="row"
+        aria-hidden
         className="grid grid-cols-7 border-b text-center text-xs text-muted-foreground"
       >
         {days.slice(0, 7).map((d) => (
-          <div role="columnheader" key={d} className="py-2">
+          <div key={d} className="py-2">
             {formatDateKey(d, { weekday: 'short' })}
           </div>
         ))}
@@ -397,7 +400,6 @@ function MonthView({
             <button
               key={d}
               type="button"
-              role="gridcell"
               onClick={() => onDay(d)}
               aria-label={`${relativeDateLabel(d, today)}, ${formatDateKey(d, { day: 'numeric', month: 'long' })}: ${list.length} item${list.length === 1 ? '' : 's'}`}
               className={cn(
@@ -444,7 +446,7 @@ function MonthView({
           )
         })}
       </div>
-    </div>
+    </section>
   )
 }
 

@@ -11,7 +11,15 @@
     "isolatedModules": true,
     "moduleDetection": "force",
     "skipLibCheck": true,
-    "noEmit": true
+    "noEmit": true,
+    "allowImportingTsExtensions": true
   },
-  "include": ["vite.config.ts", "playwright.config.ts", "e2e", "workers"]
+  "include": [
+    "vite.config.ts",
+    "playwright.config.ts",
+    "security-headers.ts",
+    "pwa-assets.config.mjs",
+    "e2e",
+    "workers"
+  ]
 }

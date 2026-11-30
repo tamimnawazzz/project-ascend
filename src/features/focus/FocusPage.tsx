@@ -160,7 +160,6 @@ export function FocusPage() {
         type="button"
         onClick={() => setPickerOpen(true)}
         className="flex items-center gap-3 rounded-xl border bg-card px-4 py-3 text-left transition-colors hover:border-primary/40"
-        aria-label={`Focusing on: ${label.title}. Change`}
       >
         <div className="min-w-0 flex-1">
           <p
@@ -178,6 +177,7 @@ export function FocusPage() {
             <p className="truncate text-xs text-muted-foreground">{label.subtitle}</p>
           )}
         </div>
+        <span className="sr-only">, change what you’re focusing on</span>
         <ChevronDown className="size-4 text-muted-foreground" aria-hidden />
       </button>
 
