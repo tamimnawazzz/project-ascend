@@ -108,3 +108,8 @@ Written in `supabase/migrations/20261130000100…000500`. Differences from the d
 - Status flow: `pending → sent` (in-app only) or `pending → push_due → pushing → sent | push_due (retry) | failed (5 attempts)`; `cancelled` when no longer relevant.
 - **push_subscriptions**: written only by `save_push_subscription` (reassigns a browser to whoever is signed in); clients read only non-secret columns; endpoint must be https (http://localhost allowed only for local tests, and refused by the Worker unless `ALLOW_INSECURE_PUSH`).
 - **worker_tick / worker_report** are executable by `service_role` only.
+
+## Phase 6 notes (2026-11-30)
+
+- Migration `20261130001000_habits_goal_index`: partial index on `habits (goal_id)`. Found by the hosted performance advisor: without it, deleting a goal (which sets `habits.goal_id` to null) scanned every user's habits. The other three unindexed foreign keys point at configuration catalogues (`achievements`, `challenges`, `xp_event_types`) that only change through migrations, so they stay unindexed.
+- Hosted project `project-ascend` (ref `pwjgmbtwukucjzelweaw`, Mumbai `ap-south-1`, Free plan): all 13 migrations applied with `npx supabase db push --remote`, the same files as local, so the migration history matches.

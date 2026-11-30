@@ -85,6 +85,10 @@ Critical timer cases 1–13 above are covered by `supabase/tests/phase2_focus.te
 
 | 2026-11-30 | 6 | **GitHub Actions CI**, first run on push to `main` (Ubuntu, fresh local Supabase stack) | **Pass, both jobs**: 158 unit (+2 skipped), 311/311 pgTAP, 2/2 integration, **51 E2E passed, 12 skipped, 0 flaky** (Linux WebKit ran without the Windows crashes). Warning about Node 20 actions → actions updated to current versions |
 
+| 2026-11-30 | 6 | Hosted Supabase (`project-ascend`, Mumbai): `db push --remote --dry-run`, then push | Exactly the 12 migrations listed, no seed data; all applied without error |
+| 2026-11-30 | 6 | Hosted audit (SQL) + Supabase advisors | 28 tables, **0 without RLS**, **0** anon grants or executable functions, **0** definer functions without `search_path`. Security advisor: 32 warnings = exactly the 32 intended API functions (each checks the caller; covered by pgTAP) — by design. Performance advisor: unindexed `habits.goal_id` → **migration 1000** (local pgTAP 311/311 still pass, then pushed) |
+| 2026-11-30 | 6 | Hosted API probed as a signed-out visitor | Tables (incl. config catalogue) → permission denied; `focus_start` and `worker_tick` → 401 permission denied; sign-up requires email confirmation |
+
 Skipped by design in Phase 6: service-worker/offline and axe tests on Playwright WebKit (its service-worker support on Windows is unreliable; Chromium covers them); the keyboard test runs on desktop only. Still to do: screen-reader spot check and install/push/offline on real phones (needs the HTTPS deployment).
 
 Push notifications have **not** been received on a real device yet: phones need HTTPS (Phase 6); Chrome on the PC at localhost can be tried manually.

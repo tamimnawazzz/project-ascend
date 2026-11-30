@@ -117,6 +117,8 @@ Known follow-up: shadcn's installer adds a stray `cn` package and wrong imports 
 - [x] CI workflow written (lint, typecheck, unit, pgTAP, integration, E2E)
 - [x] Private GitHub repository (tamimnawazzz/project-ascend) + first CI run green
 - [x] Deployment config: `_headers` with CSP generated at build, runbook in DEPLOYMENT.md
-- [ ] Supabase hosted project, Cloudflare Pages and Worker deploy — **needs your approval**
+- [x] Supabase hosted project (Mumbai, Free plan) with all migrations; advisors reviewed
+- [ ] Auth Site URL / redirect URLs and SMTP on the hosted project (after Pages exists)
+- [ ] Cloudflare Pages and Worker deploy — **needs your approval**
 - [ ] Error reporting (free tier — choice requires approval)
 - [ ] Real-device testing (Android + iOS)

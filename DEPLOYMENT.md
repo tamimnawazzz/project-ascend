@@ -33,12 +33,20 @@ The app refuses to start if a `sb_secret_` key is put in a `VITE_` variable (`sr
 1. **Done (approved 2026-11-30): GitHub repository** `tamimnawazzz/project-ascend` (private). CI
    (`.github/workflows/ci.yml`) then runs automatically. It uses a throwaway local database
    inside the runner and needs no secrets.
-2. **[approval] Supabase project.** Create the project (choose a region near your users), then
-   from this folder:
+2. **Done (approved 2026-11-30): Supabase project** `project-ascend`, ref `pwjgmbtwukucjzelweaw`,
+   region Mumbai (`ap-south-1`), Free plan ($0/month). Public values for the Pages build:
+   `VITE_SUPABASE_URL=https://pwjgmbtwukucjzelweaw.supabase.co` and
+   `VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_wecNPjt5v_Sf997swRYNIA_AT4Wy1-p` (both public by
+   design). Do **not** put them in `.env.production.local`: Vite would use it for every production
+   build, including local end-to-end tests, which would then write to the real database.
+   **Still to do here:** set the Site URL and redirect URLs once the Pages address exists (until
+   then, confirmation links point at the wrong address), and configure SMTP. How it was set up,
+   and how to apply future migrations:
    ```
    npx supabase login
    npx supabase link --project-ref <ref>
-   npx supabase db push        # applies supabase/migrations in order; never `db reset` on hosted
+   npx supabase db push --remote --dry-run   # always look first
+   npx supabase db push --remote             # applies new migrations in order; never `db reset` on hosted
    ```
    In the dashboard, under Authentication → URL configuration, set the Site URL to the Pages URL
    and add it to the redirect URLs. Keep "Confirm email" on. Configure SMTP (see the table above).
