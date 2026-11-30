@@ -88,6 +88,11 @@ copy .env.example .env.local      # then paste VITE_SUPABASE_URL and VITE_SUPABA
 npm run dev                       # http://localhost:5173
 ```
 
+Short on space on the system drive? Docker's disk (≈10 GB with the Supabase images) can live
+elsewhere: Docker Desktop → Settings → Resources → Advanced → Disk image location. Playwright's
+browsers (≈1 GB) move with the user environment variable `PLAYWRIGHT_BROWSERS_PATH` (on the
+original machine both are on `D:`; the npm cache is at `D:\npm-cache`).
+
 Local services: API `http://127.0.0.1:54321`, Studio (database UI) `http://127.0.0.1:54323`,
 **Mailpit** (all sign-up/reset emails land here) `http://127.0.0.1:54324`.
 

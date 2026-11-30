@@ -20,6 +20,13 @@ the TESTING.md log has the details. Start with the **quick checks**, then find y
 Docker Desktop isn't running (or the terminal was opened before it was installed). Start Docker
 Desktop, wait until it says "Engine running", open a **new** terminal, run `npx supabase start`.
 
+**`supabase start`: `failed to resolve reference "…/postgrest:v17.1": not found`**
+Linking the hosted project (`supabase link` / `db push --remote`) saves the hosted server's
+component versions in `supabase/.temp/*-version`, and `supabase start` then tries to pull those
+for the local stack. Delete them (gitignored, safe; your data is in Docker volumes):
+`del supabase\.temp\rest-version supabase\.temp\gotrue-version supabase\.temp\storage-version supabase\.temp\postgres-version`,
+then `npx supabase start`.
+
 **`supabase start` complains a port is in use**
 Another stack or app holds 54321–54324. `npx supabase stop` (in any old project folder), or stop
 the conflicting container in Docker Desktop.
