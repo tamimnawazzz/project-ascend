@@ -21,8 +21,17 @@ function cloudflareHeaders(supabaseUrl: string): Plugin {
   }
 }
 
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ command, mode }) => {
   const env = loadEnv(mode, process.cwd(), 'VITE_')
+  // A production build without database settings produces an app that only shows a setup
+  // screen. Fail instead, so a host (e.g. Cloudflare building from GitHub) keeps the last good
+  // version. Use `npm run build:hosted` for the live site.
+  if (command === 'build' && (!env.VITE_SUPABASE_URL || !env.VITE_SUPABASE_PUBLISHABLE_KEY)) {
+    throw new Error(
+      'VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY are not set. For the live site run ' +
+        '`npm run build:hosted`; for local use create .env.local (see .env.example).',
+    )
+  }
   const supabaseUrl = env.VITE_SUPABASE_URL || 'http://127.0.0.1:54321'
   return {
     plugins: [

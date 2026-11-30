@@ -96,6 +96,8 @@ Critical timer cases 1–13 above are covered by `supabase/tests/phase2_focus.te
 | 2026-11-30 | 6 | Reminder Worker in production (`wrangler tail` + Supabase API logs) | Cron runs every minute, outcome `ok`; `worker_tick` calls reach Supabase with HTTP 200 |
 | 2026-11-30 | 6 | Router warning "No HydrateFallback" on first load (found on the live site) | Pages load on demand and the router had no waiting screen → a loading screen on every on-demand route. Checked on a fresh local load (warning gone), `npm run check`, PWA + shell + Phase 1 E2E (32 passed) |
 
+| 2026-11-30 | 6 | **Live site broke after a push** (reported by product owner: "Connect a Supabase project" screen) | Cause: the Cloudflare project had been connected to GitHub (Workers Builds), which rebuilt with plain `npm run build` and no settings. Rolled back to the last good version within minutes; a production build without database settings now **fails** instead of publishing a broken app (verified: no settings → error; local, hosted and CI builds → pass) |
+
 Skipped by design in Phase 6: service-worker/offline and axe tests on Playwright WebKit (its service-worker support on Windows is unreliable; Chromium covers them); the keyboard test runs on desktop only. Still to do: screen-reader spot check and install/push/offline on real phones (needs the HTTPS deployment).
 
 Push notifications have **not** been received on a real device yet: phones need HTTPS (Phase 6); Chrome on the PC at localhost can be tried manually.

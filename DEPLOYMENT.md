@@ -30,6 +30,19 @@ Both Worker secrets were piped straight from their source into Cloudflare; they 
 printed or written to the repository. The app refuses to start if a `sb_secret_` key is put in a
 `VITE_` variable (`src/lib/env.ts`). The production VAPID pair is different from the local one.
 
+## Automatic deploys from GitHub (Cloudflare Workers Builds)
+
+The `project-ascend` Worker is connected to the GitHub repository, so every push to `main` makes
+Cloudflare build and publish the site. Its settings (Cloudflare dashboard → Workers & Pages →
+`project-ascend` → Settings → Build) must be:
+
+- Build command: `npm run build:hosted`
+- Deploy command: `npx wrangler deploy`
+
+A build with no database settings fails on purpose (`vite.config.ts`), so a wrong build command
+leaves the last good version online instead of publishing a broken app. Note that Cloudflare
+deploys in parallel with CI, not after it.
+
 ## Releasing a new version
 
 Run these from the project folder after CI is green on `main`.
