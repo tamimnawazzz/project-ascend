@@ -120,6 +120,6 @@ Known follow-up: shadcn's installer adds a stray `cn` package and wrong imports 
 - [x] Supabase hosted project (Mumbai, Free plan) with all migrations; advisors reviewed
 - [x] Web app live on Cloudflare (https://project-ascend.tamimnawaz-co.workers.dev); reminder Worker running every minute with secrets set unseen
 - [x] Auth Site URL / redirect URLs set to the live address
-- [ ] SMTP email provider — **needs your approval**
+- [x] Email: Supabase built-in mailer kept for now (D-10); provider + domain before inviting others
 - [ ] Error reporting (free tier — choice requires approval)
 - [ ] Real-device testing (Android + iOS)

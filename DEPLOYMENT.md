@@ -6,14 +6,14 @@ an account still needs approval first.
 
 ## What runs where
 
-| Part                                    | Where                                                                                             | Cost                                                   |
-| --------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| Source code + CI                        | GitHub `tamimnawazzz/project-ascend` (private)                                                    | Free                                                   |
-| Web app (static files + service worker) | Cloudflare Worker `project-ascend`, static assets only (Cloudflare has folded Pages into Workers) | Free                                                   |
-| Database, sign-in, API                  | Supabase `project-ascend`, ref `pwjgmbtwukucjzelweaw`, Mumbai (`ap-south-1`)                      | Free plan ($0/month); pauses after about a week unused |
-| Reminder sender (every minute)          | Cloudflare Worker `ascend-reminders`                                                              | Free (≈1,440 runs a day)                               |
-| Sign-up / reset emails                  | **Not set up yet** — Supabase's built-in mailer (testing only, a few emails per hour)             | Choose a provider before inviting users **[approval]** |
-| Error reporting                         | Not set up (browser console only)                                                                 | **[approval]** if wanted                               |
+| Part                                    | Where                                                                                                  | Cost                                                   |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------ |
+| Source code + CI                        | GitHub `tamimnawazzz/project-ascend` (private)                                                         | Free                                                   |
+| Web app (static files + service worker) | Cloudflare Worker `project-ascend`, static assets only (Cloudflare has folded Pages into Workers)      | Free                                                   |
+| Database, sign-in, API                  | Supabase `project-ascend`, ref `pwjgmbtwukucjzelweaw`, Mumbai (`ap-south-1`)                           | Free plan ($0/month); pauses after about a week unused |
+| Reminder sender (every minute)          | Cloudflare Worker `ascend-reminders`                                                                   | Free (≈1,440 runs a day)                               |
+| Sign-up / reset emails                  | Supabase's built-in mailer — **decision D-10** (free; a few emails per hour, fine for the owner alone) | Choose a provider before inviting users **[approval]** |
+| Error reporting                         | Not set up (browser console only)                                                                      | **[approval]** if wanted                               |
 
 Check each provider's pricing page for current free-tier limits: they change.
 
@@ -73,8 +73,9 @@ tests, which would then write to the real database.
 
 ## Still to do before inviting other people
 
-1. **Email provider [approval]** — configure SMTP under Supabase → Authentication → Emails.
-   Until then, the built-in mailer only sends a few emails per hour.
+1. **Email provider + own domain [approval, paid]** — kept on the built-in mailer for now (D-10).
+   Before inviting others: buy a domain, add Brevo or Resend (free tiers), configure SMTP under
+   Supabase → Authentication → Emails.
 2. **Real-phone checks** — sign up, install to the home screen, focus through a screen lock,
    receive a reminder push, go offline, and get the update prompt.
 3. Optional: error reporting, a custom domain.
