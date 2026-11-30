@@ -4,7 +4,7 @@
 
 A mobile-first productivity and progression PWA: goals → projects → tasks → focus sessions → analytics → XP.
 
-**Current status:** Phases 0–4 done and verified on the local database: accounts, goals, projects, tasks, the focus timer (phone-tested), dashboard and analytics, and progression (levels, ranks, quests, achievements, Status screen) with habits. Next: Phase 5 (calendar and reminders).
+**Current status:** Phases 0–5 done and verified locally: accounts, goals, projects, tasks, focus timer (phone-tested), dashboard and analytics, progression and habits, calendar and reminders (in-app + Web Push). The reminder Worker is not deployed yet. Next: Phase 6 (PWA, security review, deployment).
 
 ## Documents
 
@@ -55,22 +55,31 @@ npm run dev                              # http://localhost:5173
 3. Run `npm run dev:lan` and open `http://<LAN IP>:5174` on the phone (same network).
 4. Sign in with an account created on the PC (see `e2e/TEST_ACCOUNTS.md`); sign-up confirmation links point at the PC and won't open on the phone.
 
+## Reminders and push (local)
+
+- In-app reminders work with the database alone (the app syncs on load and focus).
+- Push needs VAPID keys: `npm run vapid:generate` (public → `.env.local`, private → `workers/reminders/.dev.vars`, both gitignored). Restart `npm run dev` afterwards. Push works on HTTPS or `localhost` only.
+- Run the Worker in the real Workers runtime: `cd workers/reminders`, `npx wrangler dev --test-scheduled`, then open `http://127.0.0.1:8787/__scheduled` to run one tick. `.dev.vars` needs the local `SUPABASE_SERVICE_ROLE_KEY` (from `npx supabase status`).
+- Deploying the Worker to Cloudflare needs an account and the product owner's approval.
+
 ## Scripts
 
-| Command              | What it does                                                  |
-| -------------------- | ------------------------------------------------------------- |
-| `npm run dev:lan`    | Dev server reachable from your phone (port 5174)              |
-| `npm run dev`        | Start the dev server                                          |
-| `npm run build`      | Type-check and build for production into `dist/`              |
-| `npm run preview`    | Serve the production build on port 4173                       |
-| `npm run check`      | Type-check, lint, format check and unit tests                 |
-| `npm test`           | Unit and component tests (Vitest)                             |
-| `npm run test:e2e`   | End-to-end tests (Playwright; desktop, Android, iOS)          |
-| `npm run format`     | Auto-format all files                                         |
-| `npm run db:test`    | Database tests (pgTAP) against the local stack                |
-| `npm run db:types`   | Regenerate `src/lib/database.types.ts`                        |
-| `npm run db:reset`   | Rebuild the local database from migrations (wipes local data) |
-| `npx supabase <cmd>` | Supabase CLI (local stack needs Docker)                       |
+| Command                    | What it does                                                     |
+| -------------------------- | ---------------------------------------------------------------- |
+| `npm run dev:lan`          | Dev server reachable from your phone (port 5174)                 |
+| `npm run dev`              | Start the dev server                                             |
+| `npm run build`            | Type-check and build for production into `dist/`                 |
+| `npm run preview`          | Serve the production build on port 4173                          |
+| `npm run check`            | Type-check, lint, format check and unit tests                    |
+| `npm test`                 | Unit and component tests (Vitest)                                |
+| `npm run test:e2e`         | End-to-end tests (Playwright; desktop, Android, iOS)             |
+| `npm run format`           | Auto-format all files                                            |
+| `npm run test:integration` | Worker ↔ local database integration test (needs the local stack) |
+| `npm run vapid:generate`   | Create Web Push keys (gitignored files)                          |
+| `npm run db:test`          | Database tests (pgTAP) against the local stack                   |
+| `npm run db:types`         | Regenerate `src/lib/database.types.ts`                           |
+| `npm run db:reset`         | Rebuild the local database from migrations (wipes local data)    |
+| `npx supabase <cmd>`       | Supabase CLI (local stack needs Docker)                          |
 
 ## Project layout
 

@@ -15,6 +15,11 @@ const envSchema = z.object({
       message:
         'is a SECRET key. Use the publishable key instead — secret keys must never reach the browser',
     }),
+  /** Public VAPID key for Web Push (optional; push is disabled without it). Never the private key. */
+  VITE_VAPID_PUBLIC_KEY: z
+    .string()
+    .regex(/^[A-Za-z0-9_-]{80,100}$/, { message: 'must be a base64url VAPID public key' })
+    .optional(),
 })
 
 export type PublicEnv = z.infer<typeof envSchema>

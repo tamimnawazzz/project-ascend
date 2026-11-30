@@ -30,3 +30,7 @@ Thumbs.db
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# Cloudflare Worker local state
+.wrangler/
+workers/**/.dev.vars

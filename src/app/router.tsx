@@ -5,9 +5,6 @@ import { HomePage } from '@/pages/HomePage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 import { GuestOnly, RequireAuth } from '@/features/auth/RequireAuth'
 
-// Sections are code-split: each loads only when first visited.
-const placeholders = () => import('@/pages/placeholders')
-
 export const appRoutes: RouteObject[] = [
   {
     errorElement: <RouteError />,
@@ -77,7 +74,9 @@ export const appRoutes: RouteObject[] = [
               },
               {
                 path: 'calendar',
-                lazy: async () => ({ Component: (await placeholders()).CalendarPage }),
+                lazy: async () => ({
+                  Component: (await import('@/features/calendar/CalendarPage')).CalendarPage,
+                }),
               },
               {
                 path: 'focus',
@@ -101,6 +100,13 @@ export const appRoutes: RouteObject[] = [
                 path: 'status',
                 lazy: async () => ({
                   Component: (await import('@/features/status/StatusPage')).StatusPage,
+                }),
+              },
+              {
+                path: 'notifications',
+                lazy: async () => ({
+                  Component: (await import('@/features/notifications/NotificationsPage'))
+                    .NotificationsPage,
                 }),
               },
               {

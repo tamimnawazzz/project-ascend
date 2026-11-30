@@ -69,4 +69,13 @@ Critical timer cases 1–13 above are covered by `supabase/tests/phase2_focus.te
 | 2026-11-30 | 4 | `npm run test:e2e` | **33 passed, 1 flaky, 5 skipped.** The flaky test's first attempt failed in `browserContext.newPage` — the Playwright **WebKit** browser crashed on start. All crashes in this phase were WebKit on Windows (none in Chromium); local runs now use 2 workers and 1 retry, and retried passes are reported as "flaky". Real Safari/iPhone not yet tested. |
 | 2026-11-30 | 4 | Manual (desktop + 375 px) | Status and Habits layouts OK; found quest sections without accessible names (IDs with spaces) → fixed |
 
+| 2026-11-30 | 5 | `npx supabase test db` | One clock-dependent test made time-independent; **real bug**: two test notifications within one second collided → migration 0901. Final: **Pass — 311/311** (3 consecutive runs) |
+| 2026-11-30 | 5 | `npm run check` | Pass — **156/156** unit tests (incl. 13 timezone/DST, 7 calendar, 6 Worker); DST skipped-time bug found and fixed |
+| 2026-11-30 | 5 | `npm run test:integration` | First run: push library refuses http endpoints → localhost-only test seam. Then **Pass — 2/2**: real encrypted push to a local receiver, payload decrypted correctly, expired device removed, no duplicate send, HTTP 500 retried |
+| 2026-11-30 | 5 | `wrangler dev --test-scheduled` (real Workers runtime) | **Found "Illegal invocation"** (fetch called unbound) — would have broken every production run → fixed. Re-check with a throwaway user: reminder pending → sent, 1 notification |
+| 2026-11-30 | 5 | `npm run test:e2e` | **Pass — 40 passed, 5 skipped, 0 flaky** |
+| 2026-11-30 | 5 | Manual (1280 px + 375 px) | Month view crowded by repeated focus lines → one "Focus · total" per day; settings and bell OK; the in-app browser pane blocks notification permission (shown correctly) |
+
+Push notifications have **not** been received on a real device yet: phones need HTTPS (Phase 6); Chrome on the PC at localhost can be tried manually.
+
 Not yet done: real-device testing (needs a deployed or LAN-served build; planned for Phase 2 timer checks and Phase 6).

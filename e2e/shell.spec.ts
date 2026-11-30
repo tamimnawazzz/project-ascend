@@ -76,6 +76,8 @@ test.describe('signed in', () => {
       '/analytics',
       '/habits',
       '/status',
+      '/calendar',
+      '/notifications',
       '/settings',
     ]) {
       await page.goto(path)

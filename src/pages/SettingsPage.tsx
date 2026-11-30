@@ -5,6 +5,7 @@ import { useTheme, type ThemePreference } from '@/lib/theme'
 import { ProfileSettings } from '@/features/profile/ProfileSettings'
 import { AccountSettings } from '@/features/profile/AccountSettings'
 import { FocusSettings } from '@/features/focus/FocusSettings'
+import { NotificationSettings } from '@/features/notifications/NotificationSettings'
 
 const themeOptions: { value: ThemePreference; label: string; icon: typeof Sun }[] = [
   { value: 'light', label: 'Light', icon: Sun },
@@ -53,10 +54,10 @@ export function SettingsPage() {
 
         <FocusSettings />
 
+        <NotificationSettings />
+
         <AccountSettings />
       </div>
-
-      <p className="mt-6 text-sm text-muted-foreground">Notification settings arrive in Phase 5.</p>
     </>
   )
 }

@@ -64,6 +64,7 @@ const RPC_RESULTS: Record<string, unknown> = {
     longest_streak: 0,
   },
   focus_daily_totals: [],
+  sync_notifications: { unread: 0 },
 }
 
 function query(table: string) {

@@ -101,3 +101,71 @@ export function msSinceLocalMidnight(timezone: string, nowMs: number = Date.now(
   const get = (t: string) => Number(parts.find((p) => p.type === t)?.value ?? 0)
   return ((get('hour') * 60 + get('minute')) * 60 + get('second')) * 1000 + (nowMs % 1000)
 }
+
+/** Wall-clock parts of an instant in a timezone. */
+function zonedParts(ms: number, timezone: string) {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: timezone,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23',
+  }).formatToParts(new Date(ms))
+  const get = (t: string) => Number(parts.find((p) => p.type === t)?.value ?? 0)
+  return {
+    y: get('year'),
+    mo: get('month'),
+    d: get('day'),
+    h: get('hour'),
+    mi: get('minute'),
+    s: get('second'),
+  }
+}
+
+/**
+ * Converts a wall-clock time in `timezone` ("2026-12-01T09:30") to a UTC instant.
+ * DST-safe: a time skipped by a spring-forward jump resolves to the moment after the jump;
+ * an ambiguous fall-back time resolves to its first occurrence.
+ */
+export function zonedTimeToUtc(local: string, timezone: string): Date {
+  const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(local)
+  if (!m) throw new Error(`Invalid local time: ${local}`)
+  const [, y, mo, d, h, mi] = m.map(Number) as number[]
+  const wall = Date.UTC(y!, mo! - 1, d!, h!, mi!)
+  const offsetAt = (ms: number) => {
+    const p = zonedParts(ms, timezone)
+    return Date.UTC(p.y, p.mo - 1, p.d, p.h, p.mi, p.s) - ms
+  }
+  const wallOf = (ms: number) => ms + offsetAt(ms)
+  // Offsets well before and after any nearby transition (transitions are < 14 h apart from wall).
+  const before = wall - offsetAt(wall - 14 * 3600_000)
+  const after = wall - offsetAt(wall + 14 * 3600_000)
+  const valid = [before, after].filter((c) => wallOf(c) === wall)
+  if (valid.length > 0) return new Date(Math.min(...valid)) // ambiguous → first occurrence
+  // Skipped by a spring-forward jump: use the pre-jump offset, which lands just after the jump.
+  return new Date(before)
+}
+
+/** "YYYY-MM-DDTHH:mm" wall-clock string for an instant in `timezone` (for datetime-local inputs). */
+export function utcToZonedInput(iso: string | Date, timezone: string): string {
+  const p = zonedParts(new Date(iso).getTime(), timezone)
+  const pad = (n: number) => String(n).padStart(2, '0')
+  return `${p.y}-${pad(p.mo)}-${pad(p.d)}T${pad(p.h)}:${pad(p.mi)}`
+}
+
+/** Local calendar date of an instant in `timezone`. */
+export function dateKeyInTimezone(iso: string | Date, timezone: string): DateKey {
+  return todayInTimezone(timezone, new Date(iso))
+}
+
+/** "9:30 AM" style time of an instant in `timezone`. */
+export function formatTimeInTimezone(iso: string | Date, timezone: string): string {
+  return new Intl.DateTimeFormat(undefined, {
+    timeZone: timezone,
+    hour: 'numeric',
+    minute: '2-digit',
+  }).format(new Date(iso))
+}

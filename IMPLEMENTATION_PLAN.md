@@ -92,15 +92,21 @@ Known follow-up: shadcn's installer adds a stray `cn` package and wrong imports 
 - [x] E2E: habit check-in → +5 XP → quest +25 → achievement → Status shows 30 XP; undo/redo grants no extra XP
 - [x] Fixed during the phase: integer/smallint mismatch broke every XP award (caught by Phase 1–2 tests); quest headings unlinked for screen readers
 
-## Phase 5 — Calendar & notifications
+## Phase 5 — Calendar & notifications _(complete locally; Worker not deployed — needs approval)_
 
-- [ ] Calendar month/week/day/agenda with all item types; event CRUD
-- [ ] Reminders model + auto-creation from deadlines/habits/reviews
-- [ ] In-app notification centre
-- [ ] Service worker push handler, subscription management, VAPID keys
-- [ ] Cloudflare Worker cron: claim due reminders (`FOR UPDATE SKIP LOCKED`), send, record result, prune expired subs
-- [ ] Notification preferences & quiet hours
-- [ ] Tests: reminder processing idempotency, expired subscription handling
+- [x] Migration `…0900_calendar_reminders.sql` (+ `…0901` fix): calendar_events (timed or all-day; Google-ready external_* columns), notification_preferences, reminders (idempotency key, relevance re-check, 6-hour staleness cut-off), notifications (once per reminder), push_subscriptions (endpoint/keys never readable by clients, never exported)
+- [x] RPCs: sync_notifications, mark_notifications_read, save/delete_push_subscription (a browser belongs to whoever is signed in), send_test_notification; service-role only: worker_tick (plan + fire + claim with SKIP LOCKED), worker_report (sent / retry / expired 404·410 removed / disabled after 5 failures)
+- [x] Reminder types: task due, goal deadline, habit (reminder time), daily planning, daily review, weekly review; quiet hours suppress push only
+- [x] pgTAP: 67 Phase 5 tests (311 total), time-independent, stable across 3 runs
+- [x] Calendar: month / week / day / agenda; events, due & planned tasks, goal & project deadlines, milestones, habits, focus sessions; create/edit/delete events; profile-timezone conversion (DST-safe)
+- [x] In-app notifications: bell with unread count (mobile + desktop), notifications page, mark read / all read, dismiss
+- [x] Notification settings, "Turn on push for this device", "Send a test"; service worker shows pushes and opens the right page
+- [x] VAPID keys generated locally (`npm run vapid:generate`): public → .env.local, private → workers/reminders/.dev.vars (gitignored, never printed)
+- [x] Cloudflare Worker (`workers/reminders`, cron every minute) using `@block65/webcrypto-web-push`; 6 unit tests; integration test against the local stack with real encryption (payload decrypted with the subscriber key); verified in the real Workers runtime via `wrangler dev --test-scheduled`
+- [x] E2E: calendar event add/see/delete; task due today → bell → notification → link; test notification; mark all read
+- [x] Fixed during the phase: DST skipped-time conversion; "Send a test" twice in one second failed; Worker called fetch unbound (would have failed every production run); crowded month view
+- [ ] Deploy the Worker to Cloudflare and set its secrets — **needs a Cloudflare account and your approval** (Phase 6)
+- [ ] Real push on a phone — needs HTTPS (Phase 6 deployment)
 
 ## Phase 6 — Production preparation
 

@@ -7,6 +7,8 @@ import {
   startOfWeek,
   todayInTimezone,
   weekDays,
+  utcToZonedInput,
+  zonedTimeToUtc,
 } from './dates'
 
 describe('todayInTimezone', () => {
@@ -62,5 +64,38 @@ describe('msSinceLocalMidnight', () => {
     const instant = Date.UTC(2026, 10, 29, 20, 30, 15) // 20:30:15 UTC = 02:30:15 in Dhaka
     expect(msSinceLocalMidnight('UTC', instant)).toBe(((20 * 60 + 30) * 60 + 15) * 1000)
     expect(msSinceLocalMidnight('Asia/Dhaka', instant)).toBe(((2 * 60 + 30) * 60 + 15) * 1000)
+  })
+})
+
+describe('zonedTimeToUtc / utcToZonedInput', () => {
+  it('converts wall time in a fixed-offset zone', () => {
+    expect(zonedTimeToUtc('2026-12-01T09:30', 'Asia/Dhaka').toISOString()).toBe(
+      '2026-12-01T03:30:00.000Z',
+    )
+    expect(zonedTimeToUtc('2026-12-01T09:30', 'UTC').toISOString()).toBe('2026-12-01T09:30:00.000Z')
+  })
+  it('handles DST in New York (summer vs winter offset)', () => {
+    expect(zonedTimeToUtc('2026-07-01T09:00', 'America/New_York').toISOString()).toBe(
+      '2026-07-01T13:00:00.000Z',
+    )
+    expect(zonedTimeToUtc('2026-12-01T09:00', 'America/New_York').toISOString()).toBe(
+      '2026-12-01T14:00:00.000Z',
+    )
+  })
+  it('a time skipped by spring-forward resolves after the jump', () => {
+    // 8 Mar 2026: 02:00 → 03:00 in New York; 02:30 does not exist
+    const d = zonedTimeToUtc('2026-03-08T02:30', 'America/New_York')
+    expect(utcToZonedInput(d, 'America/New_York')).toBe('2026-03-08T03:30')
+  })
+  it('an ambiguous fall-back time picks the first occurrence', () => {
+    // 1 Nov 2026: 01:30 happens twice in New York; first is EDT (UTC-4)
+    expect(zonedTimeToUtc('2026-11-01T01:30', 'America/New_York').toISOString()).toBe(
+      '2026-11-01T05:30:00.000Z',
+    )
+  })
+  it('round-trips', () => {
+    for (const tz of ['UTC', 'Asia/Dhaka', 'America/New_York', 'Europe/London', 'Asia/Kolkata']) {
+      expect(utcToZonedInput(zonedTimeToUtc('2026-06-15T18:45', tz), tz)).toBe('2026-06-15T18:45')
+    }
   })
 })

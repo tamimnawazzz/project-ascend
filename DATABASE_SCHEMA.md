@@ -98,3 +98,13 @@ Written in `supabase/migrations/20261130000100…000500`. Differences from the d
 - **daily_challenges** is the catalogue for both daily quests and weekly challenges (`period`). **user_challenges** stores progress per period; completion awards XP once (`challenge:<code>:<period_start>`). Progress is not reduced if sessions are later deleted, and earned challenge XP is kept.
 - **achievements** / **user_achievements**: unlocked once, no XP (the brief defines no achievement XP).
 - Evaluation runs in a trigger on `user_progression` (after any XP or lifetime-focus change), guarded by `pg_trigger_depth()`, and in `status_overview()`.
+
+## Phase 5 implementation notes (2026-11-30)
+
+`…0900_calendar_reminders.sql`, `…0901_test_notification_key.sql`:
+
+- **calendar_events**: timed (`starts_at`/`ends_at`) or all-day (`start_date`/`end_date`), enforced by a check constraint; `external_source/external_id/external_etag` reserved for Google Calendar sync (unused in v1).
+- **reminders** are planned for today and tomorrow (local time) by `private.plan_reminders`, keyed by `idempotency_key`. `private.fire_due_reminders` re-checks relevance (task still open and due that day, habit not done, preference still on), cancels reminders more than 6 hours late, and creates one **notification** per reminder.
+- Status flow: `pending → sent` (in-app only) or `pending → push_due → pushing → sent | push_due (retry) | failed (5 attempts)`; `cancelled` when no longer relevant.
+- **push_subscriptions**: written only by `save_push_subscription` (reassigns a browser to whoever is signed in); clients read only non-secret columns; endpoint must be https (http://localhost allowed only for local tests, and refused by the Worker unless `ALLOW_INSECURE_PUSH`).
+- **worker_tick / worker_report** are executable by `service_role` only.

@@ -3,12 +3,14 @@ import { Timer } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { desktopNav } from '@/app/navigation'
 import { Brand } from './Brand'
+import { NotificationBell } from '@/features/notifications/NotificationBell'
 
 export function DesktopSidebar() {
   return (
     <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col border-r border-sidebar-border bg-sidebar px-3 py-5 text-sidebar-foreground md:flex">
-      <div className="px-2">
+      <div className="flex items-center justify-between pl-2">
         <Brand />
+        <NotificationBell className="size-9" />
       </div>
 
       <NavLink

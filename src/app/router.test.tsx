@@ -73,11 +73,6 @@ describe('signed-in routes', () => {
     expect(await screen.findByText('Nothing planned for today')).toBeInTheDocument()
   })
 
-  it('shows unbuilt sections as clearly labelled, with their phase', async () => {
-    renderAt('/calendar')
-    expect(await screen.findByText('Coming in Phase 5')).toBeInTheDocument()
-  })
-
   it('shows a 404 for unknown paths', async () => {
     renderAt('/does-not-exist')
     expect(await screen.findByRole('heading', { name: 'Page not found' })).toBeInTheDocument()

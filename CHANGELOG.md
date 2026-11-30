@@ -6,6 +6,14 @@ All notable changes to Project Ascend. Format based on Keep a Changelog.
 
 ### Added
 
+- 2026-11-30 — Phase 5 calendar & notifications (verified locally: 311 pgTAP, 156 unit, 2 integration, 40 E2E): calendar with month/week/day/agenda and personal events; reminder planning and delivery in the database; in-app notifications; notification settings and quiet hours; Web Push subscriptions and service worker; Cloudflare reminder Worker (not deployed).
+
+### Fixed
+
+- 2026-11-30 — A wall-clock time skipped by a DST jump converted to before the jump.
+- 2026-11-30 — "Send a test" twice within a second raised an error (migration 0901).
+- 2026-11-30 — The reminder Worker called `fetch` unbound, which the Workers runtime rejects.
+
 - 2026-11-30 — Phase 4 progression & habits (verified locally: 244 pgTAP, 139 unit, 33 E2E): computed levels (100 × level^1.5) and ranks E–S from central config, daily quests and weekly challenges, 18 achievements, Status screen, habits with streaks and check-ins.
 
 ### Fixed

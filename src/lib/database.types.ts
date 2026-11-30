@@ -37,6 +37,20 @@ export type Database = {
                   Relationships: [
                     
                   ]
+                },"calendar_events": {
+                  Row: {
+                    "all_day": boolean,"created_at": string,"description": string | null,"end_date": string | null,"ends_at": string | null,"external_etag": string | null,"external_id": string | null,"external_source": string | null,"id": string,"location": string | null,"start_date": string | null,"starts_at": string | null,"title": string,"updated_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "all_day"?: boolean,"created_at"?: string,"description"?: string | null,"end_date"?: string | null,"ends_at"?: string | null,"external_etag"?: string | null,"external_id"?: string | null,"external_source"?: string | null,"id"?: string,"location"?: string | null,"start_date"?: string | null,"starts_at"?: string | null,"title": string,"updated_at"?: string,"user_id"?: string
+                  }
+                  Update: {
+                    "all_day"?: boolean,"created_at"?: string,"description"?: string | null,"end_date"?: string | null,"ends_at"?: string | null,"external_etag"?: string | null,"external_id"?: string | null,"external_source"?: string | null,"id"?: string,"location"?: string | null,"start_date"?: string | null,"starts_at"?: string | null,"title"?: string,"updated_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"daily_challenges": {
                   Row: {
                     "active": boolean,"code": string,"description": string,"metric": string,"period": string,"sort_order": number,"target": number,"title": string
@@ -231,6 +245,40 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"notification_preferences": {
+                  Row: {
+                    "created_at": string,"daily_planning": boolean,"daily_planning_time": string,"daily_review": boolean,"daily_review_time": string,"deadline_time": string,"goal_deadlines": boolean,"habit_reminders": boolean,"push_enabled": boolean,"quiet_end": string | null,"quiet_start": string | null,"task_deadlines": boolean,"updated_at": string,"user_id": string,"weekly_review": boolean,"weekly_review_day": number,"weekly_review_time": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"daily_planning"?: boolean,"daily_planning_time"?: string,"daily_review"?: boolean,"daily_review_time"?: string,"deadline_time"?: string,"goal_deadlines"?: boolean,"habit_reminders"?: boolean,"push_enabled"?: boolean,"quiet_end"?: string | null,"quiet_start"?: string | null,"task_deadlines"?: boolean,"updated_at"?: string,"user_id"?: string,"weekly_review"?: boolean,"weekly_review_day"?: number,"weekly_review_time"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"daily_planning"?: boolean,"daily_planning_time"?: string,"daily_review"?: boolean,"daily_review_time"?: string,"deadline_time"?: string,"goal_deadlines"?: boolean,"habit_reminders"?: boolean,"push_enabled"?: boolean,"quiet_end"?: string | null,"quiet_start"?: string | null,"task_deadlines"?: boolean,"updated_at"?: string,"user_id"?: string,"weekly_review"?: boolean,"weekly_review_day"?: number,"weekly_review_time"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"notifications": {
+                  Row: {
+                    "body": string | null,"created_at": string,"id": string,"link": string | null,"read_at": string | null,"reminder_id": string | null,"title": string,"type": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "body"?: string | null,"created_at"?: string,"id"?: string,"link"?: string | null,"read_at"?: string | null,"reminder_id"?: string | null,"title": string,"type": string,"user_id": string
+                  }
+                  Update: {
+                    "body"?: string | null,"created_at"?: string,"id"?: string,"link"?: string | null,"read_at"?: string | null,"reminder_id"?: string | null,"title"?: string,"type"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "notifications_reminder_id_fkey"
+      columns: ["reminder_id"]
+isOneToOne: true
+      referencedRelation: "reminders"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"profiles": {
                   Row: {
                     "created_at": string,"display_name": string | null,"id": string,"onboarding_done": boolean,"timezone": string,"updated_at": string,"week_start": number
@@ -279,6 +327,20 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"push_subscriptions": {
+                  Row: {
+                    "auth": string,"created_at": string,"disabled_at": string | null,"endpoint": string,"failure_count": number,"id": string,"last_success_at": string | null,"p256dh": string,"user_agent": string | null,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "auth": string,"created_at"?: string,"disabled_at"?: string | null,"endpoint": string,"failure_count"?: number,"id"?: string,"last_success_at"?: string | null,"p256dh": string,"user_agent"?: string | null,"user_id": string
+                  }
+                  Update: {
+                    "auth"?: string,"created_at"?: string,"disabled_at"?: string | null,"endpoint"?: string,"failure_count"?: number,"id"?: string,"last_success_at"?: string | null,"p256dh"?: string,"user_agent"?: string | null,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"rank_tiers": {
                   Row: {
                     "min_xp": number,"rank": string,"sort_order": number,"title": string
@@ -289,6 +351,20 @@ isOneToOne: false
                   }
                   Update: {
                     "min_xp"?: number,"rank"?: string,"sort_order"?: number,"title"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"reminders": {
+                  Row: {
+                    "attempts": number,"body": string | null,"claimed_at": string | null,"created_at": string,"entity_id": string | null,"fire_at": string,"for_date": string,"id": string,"idempotency_key": string,"last_error": string | null,"link": string | null,"sent_at": string | null,"status": string,"title": string,"type": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "attempts"?: number,"body"?: string | null,"claimed_at"?: string | null,"created_at"?: string,"entity_id"?: string | null,"fire_at": string,"for_date": string,"id"?: string,"idempotency_key": string,"last_error"?: string | null,"link"?: string | null,"sent_at"?: string | null,"status"?: string,"title": string,"type": string,"user_id": string
+                  }
+                  Update: {
+                    "attempts"?: number,"body"?: string | null,"claimed_at"?: string | null,"created_at"?: string,"entity_id"?: string | null,"fire_at"?: string,"for_date"?: string,"id"?: string,"idempotency_key"?: string,"last_error"?: string | null,"link"?: string | null,"sent_at"?: string | null,"status"?: string,"title"?: string,"type"?: string,"user_id"?: string
                   }
                   Relationships: [
                     
@@ -493,6 +569,9 @@ isOneToOne: false
 "delete_my_account":
 { Args: { "p_confirmation": string }; Returns: undefined
                            },
+"delete_push_subscription":
+{ Args: { "p_endpoint": string }; Returns: undefined
+                           },
 "export_my_data":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
@@ -542,6 +621,9 @@ isOneToOne: false
               "level": number,"level_start_xp": number,"next_level_xp": number
             }[]
                            },
+"mark_notifications_read":
+{ Args: { "p_ids"?: (string)[] }; Returns: number
+                           },
 "rank_for_xp":
 { Args: { "p_xp": number }; Returns: string
                            },
@@ -551,10 +633,19 @@ isOneToOne: false
 "reopen_task":
 { Args: { "p_occurrence_id"?: string,"p_task_id": string }; Returns: undefined
                            },
+"save_push_subscription":
+{ Args: { "p_auth": string,"p_endpoint": string,"p_p256dh": string,"p_user_agent"?: string }; Returns: string
+                           },
+"send_test_notification":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
 "skip_occurrence":
 { Args: { "p_occurrence_id": string }; Returns: undefined
                            },
 "status_overview":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"sync_notifications":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
 "uncomplete_habit":
@@ -562,6 +653,12 @@ isOneToOne: false
                            },
 "user_today":
 { Args: Record<PropertyKey, never>; Returns: string
+                           },
+"worker_report":
+{ Args: { "p_results": Json }; Returns: Json
+                           },
+"worker_tick":
+{ Args: { "p_limit"?: number }; Returns: Json
                            }
           }
           Enums: {

@@ -65,6 +65,9 @@ export async function registerAndConfirm(page: Page, email: string, name = 'E2E 
   ).toBeVisible({
     timeout: 15_000,
   })
+  // Let the dashboard finish loading so a following page.goto doesn't abort its requests
+  // (WebKit logs aborted fetches as misleading "access control checks" console errors).
+  await page.waitForLoadState('networkidle')
 }
 
 export async function signIn(page: Page, email: string) {
