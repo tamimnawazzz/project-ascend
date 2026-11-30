@@ -1,7 +1,8 @@
 -- Phase 5 database tests: calendar events, reminder planning/firing, relevance checks,
 -- preferences, quiet hours, push subscriptions, worker claim/report, idempotency, isolation.
--- Time-independent: today's deadline reminders use a 00:00 reminder time (always due);
--- other checks look at tomorrow's planned reminders (always in the future).
+-- Time-independent: today's deadline reminders use a 00:00 reminder time (always due); habit and
+-- prompt times use tests.safe_time() (never due today); other checks look at tomorrow's planned
+-- reminders (always in the future).
 begin;
 create extension if not exists pgtap with schema extensions;
 select no_plan();
@@ -42,6 +43,11 @@ create table tests.ids (k text primary key, v uuid not null);
 create function tests.id(p_k text) returns uuid language sql stable as $$ select v from tests.ids where k = p_k $$;
 create function tests.keep(p_k text, p_v uuid) returns uuid language sql as $$
   insert into tests.ids values (p_k, p_v) on conflict (k) do update set v = excluded.v returning v $$;
+-- A time of day that is never due during the test: an hour ago is either more than the
+-- 15-minute grace period in the past, or (just after midnight UTC) later today. Fixed times
+-- such as 08:00 made the suite fail when it happened to run between 08:00 and 08:15 UTC.
+create function tests.safe_time() returns time language sql stable as $$
+  select ((now() at time zone 'UTC') - interval '1 hour')::time(0) $$;
 grant execute on all functions in schema tests to authenticated, anon, service_role;
 grant select, insert, update on tests.ids to authenticated, anon, service_role;
 
@@ -72,7 +78,7 @@ with r as (insert into tasks (title, status, due_date) values ('Slides', 'planne
   select tests.keep('t_tomorrow', id) from r;
 with r as (insert into goals (title, status, deadline) values ('Launch', 'active', user_today() + 1) returning id)
   select tests.keep('g_tomorrow', id) from r;
-with r as (insert into habits (title, reminder_time) values ('Stretch', '12:00') returning id)
+with r as (insert into habits (title, reminder_time) values ('Stretch', tests.safe_time()) returning id)
   select tests.keep('h', id) from r;
 
 select is((sync_notifications() ->> 'unread')::int, 1, 'a task due today becomes an in-app notification');
@@ -84,7 +90,7 @@ select is((select title from reminders where entity_id = tests.id('t_tomorrow'))
   'reminder wording matches the day it fires');
 select is((select count(*)::int from reminders where entity_id = tests.id('g_tomorrow')), 1, 'goal deadline planned');
 select is((select count(*)::int from reminders where entity_id = tests.id('h') and for_date = user_today() + 1
-  and fire_at = ((user_today() + 1) + time '12:00')::timestamp at time zone 'UTC'), 1,
+  and fire_at = ((user_today() + 1) + tests.safe_time())::timestamp at time zone 'UTC'), 1,
   'habit reminder planned for tomorrow at its reminder time');
 
 select lives_ok($$select sync_notifications()$$, 'syncing again is safe');
@@ -92,7 +98,7 @@ select is((select count(*)::int from notifications), 1, 'no duplicate notificati
 select is((select count(*)::int from reminders where entity_id = tests.id('t_today')), 1, 'no duplicate reminders');
 
 -- Review prompts follow preferences
-update notification_preferences set daily_planning = true, daily_planning_time = '08:00',
+update notification_preferences set daily_planning = true, daily_planning_time = tests.safe_time(),
   weekly_review = true, weekly_review_day = extract(dow from user_today() + 1)::smallint;
 select lives_ok($$select sync_notifications()$$, 'sync after enabling review prompts');
 select is((select count(*)::int from reminders where type = 'daily_planning' and for_date = user_today() + 1), 1,

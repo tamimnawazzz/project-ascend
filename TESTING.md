@@ -89,6 +89,8 @@ Critical timer cases 1–13 above are covered by `supabase/tests/phase2_focus.te
 | 2026-11-30 | 6 | Hosted audit (SQL) + Supabase advisors | 28 tables, **0 without RLS**, **0** anon grants or executable functions, **0** definer functions without `search_path`. Security advisor: 32 warnings = exactly the 32 intended API functions (each checks the caller; covered by pgTAP) — by design. Performance advisor: unindexed `habits.goal_id` → **migration 1000** (local pgTAP 311/311 still pass, then pushed) |
 | 2026-11-30 | 6 | Hosted API probed as a signed-out visitor | Tables (incl. config catalogue) → permission denied; `focus_start` and `worker_tick` → 401 permission denied; sign-up requires email confirmation |
 
+| 2026-11-30 | 6 | CI run 3 (pgTAP) | **Failed 1/311**: "mark all read" got 2, expected 1. Cause: the **test** used fixed times (planning prompt 08:00 UTC, habit 12:00 UTC); CI ran at ~08:10 UTC, inside the 15-minute grace window, so a real (correct) prompt fired. Reproduced locally by setting the time 5 minutes ago (same failure), then fixed with a time that is never due during the test. App behaviour unchanged. Re-run: **311/311** |
+
 Skipped by design in Phase 6: service-worker/offline and axe tests on Playwright WebKit (its service-worker support on Windows is unreliable; Chromium covers them); the keyboard test runs on desktop only. Still to do: screen-reader spot check and install/push/offline on real phones (needs the HTTPS deployment).
 
 Push notifications have **not** been received on a real device yet: phones need HTTPS (Phase 6); Chrome on the PC at localhost can be tried manually.
