@@ -36,7 +36,7 @@ The `project-ascend` Worker is connected to the GitHub repository, so every push
 Cloudflare build and publish the site. Its settings (Cloudflare dashboard → Workers & Pages →
 `project-ascend` → Settings → Build) must be:
 
-- Build command: `npm run build:hosted`
+- Build command: `npm run build:hosted` (set by the product owner on 2026-11-30)
 - Deploy command: `npx wrangler deploy`
 
 A build with no database settings fails on purpose (`vite.config.ts`), so a wrong build command
