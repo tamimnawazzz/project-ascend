@@ -1,6 +1,7 @@
 import { createBrowserRouter, type RouteObject } from 'react-router'
 import { AppShell } from './layout/AppShell'
 import { RouteError } from './RouteError'
+import { FullPageSpinner } from '@/components/FullPageSpinner'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 import { GuestOnly, RequireAuth } from '@/features/auth/RequireAuth'
 
@@ -128,4 +129,18 @@ export const appRoutes: RouteObject[] = [
   },
 ]
 
-export const router = createBrowserRouter(appRoutes)
+/**
+ * Pages load on demand, so on the first visit the router waits for a page's code. React Router
+ * shows the waiting screen of the route being loaded, so every on-demand route gets one.
+ */
+function withLoadingScreen(routes: RouteObject[]): RouteObject[] {
+  return routes.map((r) => {
+    const next = { ...r } as RouteObject
+    if (r.lazy && !r.hydrateFallbackElement)
+      next.hydrateFallbackElement = <FullPageSpinner label="Loading Project Ascend" />
+    if (r.children) next.children = withLoadingScreen(r.children)
+    return next
+  })
+}
+
+export const router = createBrowserRouter(withLoadingScreen(appRoutes))

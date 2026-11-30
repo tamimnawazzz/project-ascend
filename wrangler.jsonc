@@ -1,0 +1,12 @@
+// Web app hosting on Cloudflare (static assets only: no server code runs).
+// The build writes dist/_headers (security headers + caching), which Cloudflare applies.
+// Deploy (with the production public settings set in the shell): see DEPLOYMENT.md.
+{
+  "name": "project-ascend",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    // App routes such as /focus or /goals/123 are served index.html; the router takes over.
+    "not_found_handling": "single-page-application",
+  },
+}

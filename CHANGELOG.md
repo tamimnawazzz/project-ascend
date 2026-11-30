@@ -10,6 +10,8 @@ All notable changes to Project Ascend. Format based on Keep a Changelog.
 
 ### Changed
 
+- 2026-11-30 — **Live**: web app on Cloudflare (https://project-ascend.tamimnawaz-co.workers.dev) and the reminder sender running every minute; `npm run deploy:web` / `deploy:worker`; hosted build settings in `.env.hosted`.
+- 2026-11-30 — A loading screen shows while a page's code downloads on the first visit (previously blank).
 - 2026-11-30 — Hosted Supabase project created (Mumbai, Free plan) with all migrations; index on `habits.goal_id` (migration 1000) after the hosted performance advisor.
 - 2026-11-30 — First page load is about half the size (gzipped JS 408 kB → about 190 kB): the dashboard and its chart load on demand, the settings check no longer uses Zod, and libraries ship as separately cached files.
 - 2026-11-30 — Filters such as Current / Completed / Archived are now radio groups (arrow keys move between options) instead of tabs without panels.

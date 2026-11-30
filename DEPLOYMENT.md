@@ -1,78 +1,75 @@
 # Deployment runbook
 
-**Status: not deployed.** Nothing in this file has been carried out. Every step marked
-**[approval]** creates an account, may cost money, or touches a hosted (real) database, and waits
-for the product owner's explicit go-ahead.
+**Status: live (2026-11-30).** The app is at **https://project-ascend.tamimnawaz-co.workers.dev**.
+Everything below was approved by the product owner. Anything new that could cost money or create
+an account still needs approval first.
 
 ## What runs where
 
-| Part                                    | Host                                 | Why                                                                     | Cost on the free tier                                                   |
-| --------------------------------------- | ------------------------------------ | ----------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| Web app (static files + service worker) | Cloudflare Pages                     | Global CDN, HTTPS, reads our `_headers` file                            | Free                                                                    |
-| Database, sign-in, API                  | Supabase (hosted project)            | Same Postgres + RLS we test locally                                     | Free tier; the project pauses after a week without activity             |
-| Reminder sender (cron, every minute)    | Cloudflare Worker `ascend-reminders` | Sends Web Push for due reminders                                        | Free (≈1,440 runs a day, well under the daily limit)                    |
-| Sign-up / reset emails                  | An SMTP provider (to be chosen)      | Supabase's built-in mailer is for testing only and heavily rate-limited | Several providers have a free tier; choose before launch **[approval]** |
-| Error reporting                         | Optional (to be chosen)              | Not set up; the app logs to the browser console only                    | **[approval]** if wanted                                                |
+| Part                                    | Where                                                                                             | Cost                                                   |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| Source code + CI                        | GitHub `tamimnawazzz/project-ascend` (private)                                                    | Free                                                   |
+| Web app (static files + service worker) | Cloudflare Worker `project-ascend`, static assets only (Cloudflare has folded Pages into Workers) | Free                                                   |
+| Database, sign-in, API                  | Supabase `project-ascend`, ref `pwjgmbtwukucjzelweaw`, Mumbai (`ap-south-1`)                      | Free plan ($0/month); pauses after about a week unused |
+| Reminder sender (every minute)          | Cloudflare Worker `ascend-reminders`                                                              | Free (≈1,440 runs a day)                               |
+| Sign-up / reset emails                  | **Not set up yet** — Supabase's built-in mailer (testing only, a few emails per hour)             | Choose a provider before inviting users **[approval]** |
+| Error reporting                         | Not set up (browser console only)                                                                 | **[approval]** if wanted                               |
 
-Check current free-tier limits on each provider's pricing page before approving: they change.
+Check each provider's pricing page for current free-tier limits: they change.
 
 ## Secrets: where each one lives
 
-| Value                              | Secret?                                  | Where it goes                                                                               |
-| ---------------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------- |
-| Supabase URL, publishable key      | No (public by design; RLS protects data) | Cloudflare Pages build variables `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`       |
-| VAPID public key                   | No                                       | Pages build variable `VITE_VAPID_PUBLIC_KEY`, and Worker var `VAPID_PUBLIC_KEY`             |
-| Supabase service-role / secret key | **Yes**                                  | Only `wrangler secret put SUPABASE_SERVICE_ROLE_KEY` (Worker). Never in Pages, never in git |
-| VAPID private key                  | **Yes**                                  | Only `wrangler secret put VAPID_PRIVATE_KEY` (Worker)                                       |
-| Database password                  | **Yes**                                  | Your password manager; used once by `supabase link`                                         |
+| Value                                           | Secret?                                  | Where it is                                                                        |
+| ----------------------------------------------- | ---------------------------------------- | ---------------------------------------------------------------------------------- |
+| Supabase URL, publishable key, VAPID public key | No (public by design; RLS protects data) | `.env.hosted` (committed) and `workers/reminders/wrangler.toml` `[vars]`           |
+| Supabase `service_role` key                     | **Yes**                                  | Only the Worker secret `SUPABASE_SERVICE_ROLE_KEY`. Never in the app, never in git |
+| VAPID private key (production pair)             | **Yes**                                  | Only the Worker secret `VAPID_PRIVATE_KEY`. Not stored anywhere else               |
+| Supabase CLI / wrangler login tokens            | **Yes**                                  | On this computer only (revoke in each dashboard if the computer is lost)           |
 
-The app refuses to start if a `sb_secret_` key is put in a `VITE_` variable (`src/lib/env.ts`).
+Both Worker secrets were piped straight from their source into Cloudflare; they were never
+printed or written to the repository. The app refuses to start if a `sb_secret_` key is put in a
+`VITE_` variable (`src/lib/env.ts`). The production VAPID pair is different from the local one.
 
-## Steps
+## Releasing a new version
 
-1. **Done (approved 2026-11-30): GitHub repository** `tamimnawazzz/project-ascend` (private). CI
-   (`.github/workflows/ci.yml`) then runs automatically. It uses a throwaway local database
-   inside the runner and needs no secrets.
-2. **Done (approved 2026-11-30): Supabase project** `project-ascend`, ref `pwjgmbtwukucjzelweaw`,
-   region Mumbai (`ap-south-1`), Free plan ($0/month). Public values for the Pages build:
-   `VITE_SUPABASE_URL=https://pwjgmbtwukucjzelweaw.supabase.co` and
-   `VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_wecNPjt5v_Sf997swRYNIA_AT4Wy1-p` (both public by
-   design). Do **not** put them in `.env.production.local`: Vite would use it for every production
-   build, including local end-to-end tests, which would then write to the real database.
-   **Still to do here:** set the Site URL and redirect URLs once the Pages address exists (until
-   then, confirmation links point at the wrong address), and configure SMTP. How it was set up,
-   and how to apply future migrations:
+Run these from the project folder after CI is green on `main`.
+
+1. **Database changes first** (only if there are new migrations):
    ```
-   npx supabase login
-   npx supabase link --project-ref <ref>
-   npx supabase db push --remote --dry-run   # always look first
-   npx supabase db push --remote             # applies new migrations in order; never `db reset` on hosted
+   npx supabase db push --remote --dry-run   # check the list
+   npx supabase db push --remote             # never `db reset` on the hosted project
    ```
-   In the dashboard, under Authentication → URL configuration, set the Site URL to the Pages URL
-   and add it to the redirect URLs. Keep "Confirm email" on. Configure SMTP (see the table above).
-3. **[approval] Cloudflare Pages.** Connect the repository. Build command `npm run build`,
-   output directory `dist`, Node 22. Add the three public `VITE_` variables. The build writes
-   `dist/_headers` with a Content Security Policy that allows exactly that Supabase URL. With no
-   `404.html`, Pages serves `index.html` for app routes.
-4. **[approval] VAPID keys for production.** Generate a fresh pair (`npm run vapid:generate`
-   writes local files only); do not reuse the local pair. Put the public key in Pages and the
-   private key in the Worker.
-5. **[approval] Reminder Worker.** Set `VAPID_SUBJECT` in `workers/reminders/wrangler.toml`
-   to a real contact address and add `SUPABASE_URL` and `VAPID_PUBLIC_KEY` under `[vars]` (both
-   public), then:
-   ```
-   npx wrangler login
-   npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY --config workers/reminders/wrangler.toml
-   npx wrangler secret put VAPID_PRIVATE_KEY --config workers/reminders/wrangler.toml
-   npx wrangler deploy --config workers/reminders/wrangler.toml
-   ```
-6. **Smoke test** on a real phone: sign up (email arrives), install to home screen, run a focus
-   session through a screen lock, set a reminder and receive the push, go offline and see the
-   banner, publish a new build and see the "Update available" prompt.
+2. **Web app:** `npm run deploy:web` — builds with `.env.hosted` (mode `hosted`) and uploads.
+   Open phones see "A new version of Ascend is available → Reload"; a running focus session is
+   never interrupted.
+3. **Reminder sender** (only if `workers/reminders` changed): `npm run deploy:worker`.
+
+Normal `npm run build` and the end-to-end tests keep using your local database. Do not create
+`.env.production` / `.env.production.local`: Vite would use it for every build, including the
+tests, which would then write to the real database.
+
+## One-time setup (done 2026-11-30, for reference)
+
+- GitHub: private repository created and pushed; CI runs on every push.
+- Supabase: project created ($0 confirmed), `supabase link`, all migrations pushed with
+  `db push --remote`; Authentication → URL configuration: Site URL
+  `https://project-ascend.tamimnawaz-co.workers.dev`, redirect URL `…/**`. Confirm email is on.
+- Cloudflare: account subdomain `tamimnawaz-co`; `wrangler.jsonc` (site) and
+  `workers/reminders/wrangler.toml` (reminders). The site serves `index.html` for app routes and
+  applies the generated `dist/_headers` (security headers and caching).
+
+## Still to do before inviting other people
+
+1. **Email provider [approval]** — configure SMTP under Supabase → Authentication → Emails.
+   Until then, the built-in mailer only sends a few emails per hour.
+2. **Real-phone checks** — sign up, install to the home screen, focus through a screen lock,
+   receive a reminder push, go offline, and get the update prompt.
+3. Optional: error reporting, a custom domain.
 
 ## Rolling back
 
-- Web app: Cloudflare Pages → Deployments → pick the previous one → "Rollback".
-- Database: migrations only move forward. To undo one, write a new corrective migration. Before
-  any risky migration, take a backup (dashboard → Database → Backups; note what your plan includes).
-- Worker: `npx wrangler rollback --config workers/reminders/wrangler.toml`.
+- Web app: `npx wrangler rollback` (or Cloudflare dashboard → Workers → `project-ascend` →
+  Deployments).
+- Reminder sender: `npx wrangler rollback --config workers/reminders/wrangler.toml`.
+- Database: migrations only move forward. To undo one, write a new corrective migration. Before a
+  risky migration, take a backup (dashboard → Database → Backups; check what the Free plan keeps).

@@ -10,6 +10,7 @@ dev-dist/
 .env
 .env.*
 !.env.example
+!.env.hosted
 supabase/.temp/
 supabase/.branches/
 .dev.vars

@@ -9,6 +9,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:hosted": "tsc -b && vite build --mode hosted",
+    "deploy:web": "npm run build:hosted && wrangler deploy",
+    "deploy:worker": "wrangler deploy --config workers/reminders/wrangler.toml",
     "preview": "vite preview",
     "typecheck": "tsc -b --noEmit",
     "lint": "eslint .",

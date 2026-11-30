@@ -146,10 +146,10 @@ All timestamps are `timestamptz` (UTC). Per-day statistics use `analytics_daily_
 
 ## 6. Environments
 
-| Env        | Database                                                                             | Frontend                          |
-| ---------- | ------------------------------------------------------------------------------------ | --------------------------------- |
-| Local      | Supabase CLI local stack (Docker) — **Needs approval (D-7)**                         | `npm run dev`                     |
-| Production | Supabase `project-ascend`, Mumbai (`ap-south-1`), Free plan — **created 2026-11-30** | Cloudflare Pages (free) — not yet |
+| Env        | Database                                                                             | Frontend                                                                                       |
+| ---------- | ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
+| Local      | Supabase CLI local stack (Docker) — **Needs approval (D-7)**                         | `npm run dev`                                                                                  |
+| Production | Supabase `project-ascend`, Mumbai (`ap-south-1`), Free plan — **created 2026-11-30** | Cloudflare Workers static assets (free) — **live** at project-ascend.tamimnawaz-co.workers.dev |
 
 A separate hosted staging project is optional later (Supabase free tier allows 2 projects).
 

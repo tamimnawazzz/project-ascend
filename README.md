@@ -68,7 +68,7 @@ npm run dev                              # http://localhost:5173
 - The production build is an installable PWA: manifest, icons, a service worker that caches the app shell (never your data), an "Update available" prompt and an offline banner. Try it with `npm run build && npm run preview`, then open http://localhost:4173.
 - `npm run icons` regenerates the icons from `public/favicon.svg`.
 - `.github/workflows/ci.yml` runs every check (types, lint, unit, pgTAP, Worker integration, E2E on three browsers) against a throwaway local database. It runs once the code is pushed to GitHub.
-- Nothing is deployed. [DEPLOYMENT.md](DEPLOYMENT.md) lists the steps, each waiting for approval.
+- Live at **https://project-ascend.tamimnawaz-co.workers.dev**. Release with `npm run deploy:web` (and `npm run deploy:worker` for the reminder sender); see [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## Scripts
 
@@ -77,6 +77,8 @@ npm run dev                              # http://localhost:5173
 | `npm run dev:lan`          | Dev server reachable from your phone (port 5174)                 |
 | `npm run dev`              | Start the dev server                                             |
 | `npm run build`            | Type-check and build for production into `dist/`                 |
+| `npm run deploy:web`       | Build for the hosted database and publish the site               |
+| `npm run deploy:worker`    | Publish the reminder sender                                      |
 | `npm run preview`          | Serve the production build on port 4173                          |
 | `npm run check`            | Type-check, lint, format check and unit tests                    |
 | `npm test`                 | Unit and component tests (Vitest)                                |

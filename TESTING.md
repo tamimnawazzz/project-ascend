@@ -91,6 +91,11 @@ Critical timer cases 1–13 above are covered by `supabase/tests/phase2_focus.te
 
 | 2026-11-30 | 6 | CI run 3 (pgTAP) | **Failed 1/311**: "mark all read" got 2, expected 1. Cause: the **test** used fixed times (planning prompt 08:00 UTC, habit 12:00 UTC); CI ran at ~08:10 UTC, inside the 15-minute grace window, so a real (correct) prompt fired. Reproduced locally by setting the time 5 minutes ago (same failure), then fixed with a time that is never due during the test. App behaviour unchanged. Re-run: **311/311** |
 
+| 2026-11-30 | 6 | **Live site** https://project-ascend.tamimnawaz-co.workers.dev (curl) | Every app route 200; manifest, service worker, icons served; all security headers incl. HSTS; `sw.js` no-cache, build files immutable; bundle points at the hosted database, no local URL, no secrets |
+| 2026-11-30 | 6 | Live site in a browser | Sign-in page renders; no CSP violations; service worker installs; **update flow verified**: new deploy → "A new version of Ascend is available" → Reload → new build, same page |
+| 2026-11-30 | 6 | Reminder Worker in production (`wrangler tail` + Supabase API logs) | Cron runs every minute, outcome `ok`; `worker_tick` calls reach Supabase with HTTP 200 |
+| 2026-11-30 | 6 | Router warning "No HydrateFallback" on first load (found on the live site) | Pages load on demand and the router had no waiting screen → a loading screen on every on-demand route. Checked on a fresh local load (warning gone), `npm run check`, PWA + shell + Phase 1 E2E (32 passed) |
+
 Skipped by design in Phase 6: service-worker/offline and axe tests on Playwright WebKit (its service-worker support on Windows is unreliable; Chromium covers them); the keyboard test runs on desktop only. Still to do: screen-reader spot check and install/push/offline on real phones (needs the HTTPS deployment).
 
 Push notifications have **not** been received on a real device yet: phones need HTTPS (Phase 6); Chrome on the PC at localhost can be tried manually.

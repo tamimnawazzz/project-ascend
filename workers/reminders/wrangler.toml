@@ -1,7 +1,7 @@
 # Ascend reminder Worker — sends Web Push for due reminders.
 # Local:  npx wrangler dev --config workers/reminders/wrangler.toml --test-scheduled
 #         (settings from workers/reminders/.dev.vars, gitignored)
-# Deploy: only with the product owner's approval (see README → Reminders).
+# Deploy: npx wrangler deploy --config workers/reminders/wrangler.toml (approved 2026-11-30).
 name = "ascend-reminders"
 main = "src/index.ts"
 compatibility_date = "2026-11-01"
@@ -9,7 +9,11 @@ compatibility_date = "2026-11-01"
 [triggers]
 crons = ["* * * * *"]
 
-# Non-secret settings. Secrets are set with `wrangler secret put`:
+# Production, non-secret settings (local runs use .dev.vars, which overrides these).
+# Secrets are set with `wrangler secret put` and never stored here:
 #   SUPABASE_SERVICE_ROLE_KEY, VAPID_PRIVATE_KEY
 [vars]
-VAPID_SUBJECT = "mailto:admin@example.com"
+SUPABASE_URL = "https://pwjgmbtwukucjzelweaw.supabase.co"
+VAPID_PUBLIC_KEY = "BH3G3Lx6RKTNFVlkhP3z0M-F4Wtngi-4-1XZfXs7a8_PxqZYYyHj1ZIRCtEW5mqPpq50oKX5JKRFlt3rK0DdQm0"
+# Contact for push services if something goes wrong (a URL, so no personal email is published)
+VAPID_SUBJECT = "https://project-ascend.tamimnawaz-co.workers.dev"
