@@ -4,12 +4,14 @@
 
 A mobile-first productivity and progression PWA: goals → projects → tasks → focus sessions → analytics → XP.
 
-**Current status:** Phases 0–5 done and verified locally: accounts, goals, projects, tasks, focus timer (phone-tested), dashboard and analytics, progression and habits, calendar and reminders (in-app + Web Push). The reminder Worker is not deployed yet. Next: Phase 6 (PWA, security review, deployment).
+**Current status:** Phases 0–6 done. **Live** at https://project-ascend.tamimnawaz-co.workers.dev (Cloudflare + Supabase, free plans), tested on a real phone. New developers: start with [DEVELOPER_GUIDE.md](DEVELOPER_GUIDE.md).
 
 ## Documents
 
 | Doc                                              | Purpose                                     |
 | ------------------------------------------------ | ------------------------------------------- |
+| [DEVELOPER_GUIDE.md](DEVELOPER_GUIDE.md)         | **Start here** — how everything works       |
+| [TROUBLESHOOTING.md](TROUBLESHOOTING.md)         | Symptom → cause → fix                       |
 | [MASTER_PROMPT.md](MASTER_PROMPT.md)             | Original product brief (source of truth)    |
 | [PRD.md](PRD.md)                                 | Requirements and decisions log              |
 | [ARCHITECTURE.md](ARCHITECTURE.md)               | System design, timer design, security model |
