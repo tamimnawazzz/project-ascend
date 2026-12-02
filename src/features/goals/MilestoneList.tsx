@@ -83,14 +83,14 @@ export function MilestoneList({ goalId }: { goalId: string }) {
           placeholder="Add a milestone"
           aria-label="New milestone title"
           maxLength={200}
-          className="min-w-0 flex-1"
+          className="min-w-0 basis-full sm:flex-1 sm:basis-0"
         />
         <Input
           type="date"
           value={due}
           onChange={(e) => setDue(e.target.value)}
           aria-label="Milestone due date (optional)"
-          className="w-40"
+          className="min-w-0 flex-1 sm:w-40 sm:flex-none"
         />
         <Button type="submit" variant="secondary" disabled={!title.trim() || save.isPending}>
           <Plus aria-hidden /> Add

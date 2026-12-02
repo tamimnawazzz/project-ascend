@@ -466,14 +466,19 @@ export function AnalyticsPage() {
                   }
                   hint={
                     records.data?.longest_session
-                      ? new Date(records.data.longest_session.started_at).toLocaleDateString()
+                      ? new Date(records.data.longest_session.started_at).toLocaleDateString(
+                          undefined,
+                          {
+                            dateStyle: 'medium',
+                          },
+                        )
                       : undefined
                   }
                 />
                 <StatTile
                   label="Streak"
                   value={`${records.data?.current_streak ?? 0} day${records.data?.current_streak === 1 ? '' : 's'}`}
-                  hint={`Longest: ${records.data?.longest_streak ?? 0} · days with ≥ 1 min`}
+                  hint={`Longest ${records.data?.longest_streak ?? 0} day${records.data?.longest_streak === 1 ? '' : 's'}`}
                 />
               </div>
             )}

@@ -70,7 +70,7 @@ function TargetInput({
           onChange={(e) => setValue(e.target.value)}
           aria-invalid={!valid}
         />
-        <span className="self-center text-xs text-muted-foreground">h</span>
+        <span className="self-center text-sm text-muted-foreground">hours</span>
         {changed && (
           <Button type="submit" size="sm" variant="secondary" disabled={!valid || set.isPending}>
             Save

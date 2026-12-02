@@ -156,7 +156,9 @@ function Achievement({ a }: { a: AchievementStatus }) {
       <div className="min-w-0">
         <p className={cn('text-sm font-medium', !unlocked && 'text-muted-foreground')}>{a.title}</p>
         <p className="text-xs text-muted-foreground">
-          {unlocked ? `Unlocked ${new Date(a.unlocked_at!).toLocaleDateString()}` : a.description}
+          {unlocked
+            ? `Unlocked ${new Date(a.unlocked_at!).toLocaleDateString(undefined, { dateStyle: 'medium' })}`
+            : a.description}
         </p>
       </div>
       <span className="sr-only">{unlocked ? 'Unlocked' : 'Locked'}</span>

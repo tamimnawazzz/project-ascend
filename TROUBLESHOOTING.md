@@ -209,6 +209,12 @@ retry; retried passes are reported as flaky, never hidden. CI (Linux) doesn't ha
 Playwright reuses a server already on port 4173 locally. Stop any `vite preview` you started
 (`Get-NetTCPConnection -LocalPort 4173` → `Stop-Process`) and rerun.
 
+**E2E won't start: "Found another Vite preview process for this project … (PID n)"**
+Vite keeps a lock file per running `vite preview`/`dev`. After a crash or restart the lock can
+outlive the process (the PID may now belong to something unrelated). If nothing listens on the
+port (`Get-NetTCPConnection -LocalPort 4173`), delete `node_modules\.vite\lock\*.json` and rerun.
+A running `npm run dev` holds its own lock: stop it before the E2E run if Vite complains.
+
 **CI fails "Generated types match the schema"**
 Regenerate and format the types (see §2) and commit them with the migration.
 

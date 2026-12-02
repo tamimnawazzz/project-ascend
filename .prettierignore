@@ -8,3 +8,8 @@ supabase/.temp
 MASTER_PROMPT.md
 supabase/config.jsonc
 src/lib/database.types.ts
+
+# Locally installed agent skills and screenshot scratch
+.claude/skills/
+skills-lock.json
+.shots/

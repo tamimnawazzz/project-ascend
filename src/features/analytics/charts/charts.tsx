@@ -102,7 +102,7 @@ export function FocusBars({
         <Legend
           items={[
             { label: currentLabel, color: 'var(--viz-1)' },
-            { label: previousLabel!, color: 'var(--viz-2)' },
+            { label: previousLabel!, color: 'var(--viz-seq-1)' },
           ]}
         />
       )}
@@ -148,7 +148,7 @@ export function FocusBars({
             {compare && (
               <Bar
                 dataKey="previous"
-                fill="var(--viz-2)"
+                fill="var(--viz-seq-1)"
                 radius={[4, 4, 0, 0]}
                 maxBarSize={28}
                 isAnimationActive={false}
